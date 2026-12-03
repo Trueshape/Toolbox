@@ -1,7 +1,7 @@
 import type React from "react";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, ChevronLeft, ChevronRight, Info, Pencil, RotateCcw, Settings, Star, X } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Info, Pencil, RotateCcw, Settings, Heart, X } from "lucide-react";
 import { getThemeClasses, getToolModalSize, type Theme } from "./theme";
 import type { ToolItem } from "./tools/registry";
 import { UiContext, UI_TOKENS } from "./ui/tokens";
@@ -248,7 +248,7 @@ export default function ToolModal({
                   aria-pressed={isFavorite}
                   id="btn-toggle-favorite"
                 >
-                  <Star className="w-4 h-4" fill={isFavorite ? "currentColor" : "none"} />
+                  <Heart className="w-4 h-4" fill={isFavorite ? "currentColor" : "none"} />
                 </button>
 
                 <button

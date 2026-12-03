@@ -17,7 +17,7 @@ import {
   Image as ImageIcon,
   Type as TypeIcon,
   FileText,
-  Star,
+  Heart,
 } from "lucide-react";
 import { CATEGORY_ORDER, TOOLS, type ToolItem } from "./tools/registry";
 import { CATEGORY_LABELS, getThemeClasses, type Theme } from "./theme";
@@ -50,7 +50,7 @@ const getCategoryIcon = (category: string) => {
     case "pdf":
       return FileText;
     case "preferiti":
-      return Star;
+      return Heart;
     default:
       return Timer;
   }
@@ -389,7 +389,7 @@ export default function Landing({
                 id: "preferiti",
                 name: t("nav_preferiti"),
                 description: "",
-                icon: Star,
+                icon: Heart,
                 count: favoriteTools.length,
               }).map((category, index) => {
                 const Icon = category.icon;
