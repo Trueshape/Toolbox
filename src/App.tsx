@@ -6,7 +6,7 @@ import Landing from "./Landing";
 import ToolModal from "./ToolModal";
 import { I18nContext, LANGS, LOCALES, makeI18n, type Lang } from "./i18n";
 import { UnsavedContext } from "./ui/unsaved";
-import { parseSaved } from "./lib/persist";
+import { parseSaved, textRecord } from "./lib/persist";
 
 const THEMES: Theme[] = ["artistic", "immersive", "sophisticated"];
 
@@ -76,7 +76,7 @@ export default function App() {
 
   // Custom Tool Names State
   const [customToolNames, setCustomToolNames] = useState<Record<string, string>>(() =>
-    parseSaved(readStorage("utilita365_custom_tool_names"), {}),
+    textRecord(parseSaved(readStorage("utilita365_custom_tool_names"), {})),
   );
 
   // Favorite tools, remembered between visits

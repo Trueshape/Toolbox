@@ -16,7 +16,8 @@ type Calibration = { pxPerMm: number; dpr: number };
 function loadCalibration(): Calibration | null {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    return saved && saved.pxPerMm > 0 ? saved : null;
+    // the same range the calibration slider allows
+    return saved && Number.isFinite(saved.pxPerMm) && saved.pxPerMm >= 2 && saved.pxPerMm <= 12 && Number.isFinite(saved.dpr) ? saved : null;
   } catch {
     return null;
   }

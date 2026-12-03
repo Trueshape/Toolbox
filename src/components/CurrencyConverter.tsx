@@ -5,6 +5,7 @@ import { Field, TextInput, Select, IconButton, HeaderAction, ResultCard, Row, Pa
 import { useUi } from "../ui/tokens";
 import { CPI, adjust, yearRange, type InflationCurrency } from "../lib/inflation";
 import { historicalRate } from "../lib/fxHistory";
+import { validRate } from "../lib/marketData";
 import { usePersisted } from "../lib/persist";
 
 const CURRENCIES: Record<string, { name: string; symbol: string; fallback: number }> = {
@@ -21,6 +22,8 @@ const CURRENCIES: Record<string, { name: string; symbol: string; fallback: numbe
 };
 
 /** Years offered for the "then" column: most series start in 1900. */
+// a saved code that is not in the list would make every rate undefined
+const isCurrency = (v: unknown) => typeof v === "string" && Object.hasOwn(CURRENCIES, v);
 const THEN_YEARS = Array.from({ length: 2025 - 1900 + 1 }, (_, i) => 2025 - i);
 
 /** What `amount` of a currency, as of the last year with price data, was worth in `year`; null when there is no price series for it. */
@@ -42,9 +45,9 @@ export default function CurrencyConverter() {
   const [rates, setRates] = useState<Record<string, number>>(FALLBACK_RATES);
   const [status, setStatus] = useState<Status>({ kind: "fallback" });
   const [amount, setAmount] = usePersisted("currency:amount", "100");
-  const [from, setFrom] = usePersisted("currency:from", "EUR");
-  const [to, setTo] = usePersisted("currency:to", "USD");
-  const [thenYear, setThenYear] = usePersisted("currency:year", 2000);
+  const [from, setFrom] = usePersisted("currency:from", "EUR", isCurrency);
+  const [to, setTo] = usePersisted("currency:to", "USD", isCurrency);
+  const [thenYear, setThenYear] = usePersisted("currency:year", 2000, (v) => THEN_YEARS.includes(v as number));
 
   const load = useCallback(async (signal?: AbortSignal) => {
     setStatus({ kind: "loading" });
@@ -53,7 +56,7 @@ export default function CurrencyConverter() {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       if (!data?.rates) throw new Error("Risposta non valida");
-      setRates(Object.fromEntries(Object.entries(CURRENCIES).map(([code, c]) => [code, code === "ITL" ? c.fallback : Number(data.rates[code]) || c.fallback])));
+      setRates(Object.fromEntries(Object.entries(CURRENCIES).map(([code, c]) => [code, code === "ITL" || !validRate(data.rates[code]) ? c.fallback : data.rates[code]])));
       setStatus({ kind: "live" });
     } catch (err) {
       if (signal?.aborted) return;

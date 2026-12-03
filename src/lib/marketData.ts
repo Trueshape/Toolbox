@@ -60,3 +60,33 @@ export const NASDAQ_STOCKS: StockItem[] = [
   { symbol: "COST", name: "Costco Wholesale", price: 920.40, change: 4.10, changePercent: 0.45, volume: "2.1M", marketCap: "$408B", sector: "Retail", high52: 948.00, low52: 650.00, sparkline: [910, 915, 918, 922, 919, 920.40] },
   { symbol: "TMUS", name: "T-Mobile US Inc.", price: 236.80, change: 1.90, changePercent: 0.81, volume: "4.8M", marketCap: "$278B", sector: "Telecom", high52: 242.00, low52: 155.00, sparkline: [232, 233, 235, 234, 236, 236.80] },
 ];
+
+const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : 0);
+
+/** Coins from a CoinGecko response, checked: a coin without names or a positive price is dropped, other numbers fall back to 0, images only over https. */
+export function parseCoins(data: unknown): CryptoCoin[] {
+  if (!Array.isArray(data)) return [];
+  return data.flatMap((c): CryptoCoin[] => {
+    if (!c || typeof c !== "object") return [];
+    const { id, symbol, name, image, current_price, sparkline_in_7d } = c as Record<string, unknown>;
+    if (typeof id !== "string" || typeof symbol !== "string" || typeof name !== "string" || !(num(current_price) > 0)) return [];
+    const prices = (sparkline_in_7d as { price?: unknown } | undefined)?.price;
+    const r = c as Record<string, unknown>;
+    return [{
+      id, symbol, name,
+      image: typeof image === "string" && image.startsWith("https://") ? image : "",
+      current_price: num(current_price),
+      market_cap: num(r.market_cap),
+      market_cap_rank: num(r.market_cap_rank),
+      total_volume: num(r.total_volume),
+      high_24h: num(r.high_24h),
+      low_24h: num(r.low_24h),
+      price_change_percentage_24h: num(r.price_change_percentage_24h),
+      price_change_percentage_7d_in_currency: num(r.price_change_percentage_7d_in_currency),
+      sparkline_in_7d: Array.isArray(prices) ? { price: prices.filter((p): p is number => typeof p === "number" && Number.isFinite(p)) } : undefined,
+    }];
+  });
+}
+
+/** An exchange rate from an API is used only if it is a positive finite number. */
+export const validRate = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v) && v > 0;

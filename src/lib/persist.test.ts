@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parseSaved } from "./persist";
+import { parseSaved, textRecord } from "./persist";
 
 test("nothing saved gives the initial value", () => {
   assert.equal(parseSaved(null, "1995-05-15"), "1995-05-15");
@@ -28,4 +28,16 @@ test("clearPersisted forgets only the keys of fields that are mounted", async ()
 
 test("a saved null never replaces an object", () => {
   assert.deepEqual(parseSaved("null", {}), {});
+});
+
+test("a saved value rejected by the check gives the initial value", () => {
+  const known = (v: unknown) => v === "EUR" || v === "USD";
+  assert.equal(parseSaved(JSON.stringify("XXX"), "EUR", known), "EUR");
+  assert.equal(parseSaved(JSON.stringify("USD"), "EUR", known), "USD");
+});
+
+test("only text names survive from saved custom names", () => {
+  assert.deepEqual(textRecord({ password: { a: 1 }, qr: "Il mio QR", bmi: 3 }), { qr: "Il mio QR" });
+  assert.deepEqual(textRecord([]), {});
+  assert.deepEqual(textRecord(null), {});
 });

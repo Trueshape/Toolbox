@@ -8,7 +8,7 @@ import { ImageDrop, useImageSource } from "../ui/ImageDrop";
 import type { Source } from "../ui/ImageDrop";
 import { download, toBlob } from "../lib/imageOps";
 import { BASELINE, CELL, CHARS, COLS, FRAME, GROUPS, MARGIN, PAD, ROWS, UNITS, ASCENT, DESCENT, cellArea, cyclingGsub, glyphFromMask, inkBox, otsu, sheetSize } from "../lib/handwriting";
-import type { Glyph, Stroke } from "../lib/handwriting";
+import type { Glyph, Point, Stroke } from "../lib/handwriting";
 import { ALLOW } from "../lib/inputGuards";
 
 const MAX_SIDE = 3200;
@@ -189,10 +189,15 @@ interface Saved {
   variance: boolean;
 }
 
+// saved drawings are read back only if every stroke is a list of {x, y} numbers: anything else would break the drawing
+const isPoint = (p: unknown) => !!p && Number.isFinite((p as Point).x) && Number.isFinite((p as Point).y);
+const isDrawn = (v: unknown): v is Saved["drawn"] =>
+  !!v && typeof v === "object" && !Array.isArray(v) && Object.values(v).every((strokes) => Array.isArray(strokes) && strokes.every((s) => Array.isArray(s) && s.every(isPoint)));
+
 function readSaved(): Saved {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE) ?? "null");
-    if (saved && typeof saved.drawn === "object" && saved.drawn) return { drawn: saved.drawn, thickness: Number(saved.thickness) || 16, variance: saved.variance === true };
+    if (saved && isDrawn(saved.drawn)) return { drawn: saved.drawn, thickness: Number(saved.thickness) || 16, variance: saved.variance === true };
   } catch {
     // nothing saved, or storage is blocked
   }

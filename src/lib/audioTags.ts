@@ -66,7 +66,9 @@ function decodeId3Text(data: Uint8Array): string {
   } else if (enc === 3) {
     s = new TextDecoder("utf-8").decode(body);
   } else {
-    s = String.fromCharCode(...body);
+    // ISO-8859-1, in slices: spreading a long frame into one call overflows the stack
+    s = "";
+    for (let i = 0; i < body.length; i += 8192) s += String.fromCharCode(...body.subarray(i, i + 8192));
   }
   return s.replace(/\0+/g, "").trim();
 }

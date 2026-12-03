@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, BarChart3, Coins, RefreshCw, Search } from "lucide-react";
 import { Segmented, Chips, Button, IconButton, TextInput, Panel, Notice, SectionTitle, Stack, cx, fmtNumber } from "../ui/kit";
 import { useUi } from "../ui/tokens";
-import { FALLBACK_CRYPTO, NASDAQ_STOCKS } from "../lib/marketData";
+import { FALLBACK_CRYPTO, NASDAQ_STOCKS, parseCoins, validRate } from "../lib/marketData";
 import type { CryptoCoin } from "../lib/marketData";
 
 type Tab = "crypto" | "nasdaq";
@@ -52,8 +52,8 @@ export default function CryptoAndNasdaqTracker() {
     try {
       const res = await fetch(COINGECKO, { signal });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      if (!Array.isArray(data) || !data.length) throw new Error("Dati non validi");
+      const data = parseCoins(await res.json());
+      if (!data.length) throw new Error("Dati non validi");
       setCoins(data);
       setUpdatedAt(new Date());
       setSource("live");
@@ -69,7 +69,7 @@ export default function CryptoAndNasdaqTracker() {
     load(controller.signal);
     fetch("https://open.er-api.com/v6/latest/USD", { signal: controller.signal })
       .then((r) => r.json())
-      .then((d) => { if (d?.rates?.EUR) { setEurRate(d.rates.EUR); setEurRateLive(true); } })
+      .then((d) => { if (validRate(d?.rates?.EUR)) { setEurRate(d.rates.EUR); setEurRateLive(true); } })
       .catch(() => {});
     return () => controller.abort();
   }, [load]);

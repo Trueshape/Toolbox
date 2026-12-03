@@ -26,22 +26,28 @@ export function clearPersisted() {
   }
 }
 
-/** The saved value when it has the same type as `initial`, otherwise `initial`. Pure, so it can be tested. */
-export function parseSaved<T>(raw: string | null, initial: T): T {
+/** The saved value when it has the same type as `initial` and passes `valid`, otherwise `initial`. Pure, so it can be tested. */
+export function parseSaved<T>(raw: string | null, initial: T, valid?: (value: unknown) => boolean): T {
   if (raw === null) return initial;
   try {
     const parsed: unknown = JSON.parse(raw);
-    return parsed !== null && typeof parsed === typeof initial ? (parsed as T) : initial;
+    return parsed !== null && typeof parsed === typeof initial && (!valid || valid(parsed)) ? (parsed as T) : initial;
   } catch {
     return initial;
   }
 }
 
-/** Like useState, but the value is remembered in this browser between visits. Without storage it behaves like useState. */
-export function usePersisted<T>(key: string, initial: T): [T, (v: T) => void] {
+/** Only the entries of a saved object whose value is text (custom tool names); anything else gives {}. */
+export function textRecord(value: unknown): Record<string, string> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  return Object.fromEntries(Object.entries(value).filter(([, v]) => typeof v === "string")) as Record<string, string>;
+}
+
+/** Like useState, but the value is remembered in this browser between visits. Without storage it behaves like useState. `valid` rejects saved values the tool cannot use. */
+export function usePersisted<T>(key: string, initial: T, valid?: (value: unknown) => boolean): [T, (v: T) => void] {
   const [value, setValue] = useState<T>(() => {
     try {
-      return parseSaved(localStorage.getItem(PREFIX + key), initial);
+      return parseSaved(localStorage.getItem(PREFIX + key), initial, valid);
     } catch {
       return initial;
     }

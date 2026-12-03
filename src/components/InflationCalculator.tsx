@@ -1,7 +1,7 @@
 // Inflation tool: what a past amount is worth today in euro, dollars, yen or lire (lib/inflation.ts).
 import { useMemo, useState } from "react";
 import { Field, TextInput, Select, ResultCard, Stat, Notice, Stack } from "../ui/kit";
-import { adjust, yearRange, type InflationCurrency } from "../lib/inflation";
+import { CPI, adjust, yearRange, type InflationCurrency } from "../lib/inflation";
 import { usePersisted } from "../lib/persist";
 
 const CURRENCIES: Array<{ value: InflationCurrency; label: string; symbol: string }> = [
@@ -31,10 +31,10 @@ const SOURCE: Record<InflationCurrency, string> = {
 const percent = (n: number) => `${n > 0 ? "+" : ""}${new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 }).format(n)}%`;
 
 export default function InflationCalculator() {
-  const [currency, setCurrency] = usePersisted<InflationCurrency>("inflation:currency", "EUR");
+  const [currency, setCurrency] = usePersisted<InflationCurrency>("inflation:currency", "EUR", (v) => typeof v === "string" && Object.hasOwn(CPI, v));
   const [amount, setAmount] = usePersisted("inflation:amount", "100");
-  const [from, setFrom] = usePersisted("inflation:from", 2000);
-  const [to, setTo] = usePersisted("inflation:to", 2025);
+  const [from, setFrom] = usePersisted("inflation:from", 2000, Number.isInteger);
+  const [to, setTo] = usePersisted("inflation:to", 2025, Number.isInteger);
 
   const { first, last } = yearRange(currency);
   // switching currency can leave a year outside the new series: pull it back in

@@ -54,3 +54,13 @@ test("WAV: tags survive a round trip and the data chunk is kept (lyrics are not 
   const riffSize = out[4] | (out[5] << 8) | (out[6] << 16) | (out[7] << 24);
   assert.equal(riffSize, out.length - 8);
 });
+
+test("MP3: a very long Latin-1 text frame is read without a stack overflow", () => {
+  const text = "a".repeat(200_000);
+  const size = 1 + text.length;
+  const frame = [...Array.from("TIT2", (c) => c.charCodeAt(0)), (size >>> 24) & 255, (size >>> 16) & 255, (size >>> 8) & 255, size & 255, 0, 0, 0, ...Array.from(text, (c) => c.charCodeAt(0))];
+  const tagSize = frame.length;
+  const syncsafe = [(tagSize >> 21) & 127, (tagSize >> 14) & 127, (tagSize >> 7) & 127, tagSize & 127];
+  const mp3 = Uint8Array.from([...Array.from("ID3", (c) => c.charCodeAt(0)), 3, 0, 0, ...syncsafe, ...frame, ...audio]);
+  assert.equal(readTags(mp3, "mp3").title, text);
+});

@@ -58,18 +58,28 @@ export default function AudioTags() {
     if (!picked || picked.length === 0) return;
     const added: Item[] = [];
     let skipped = 0;
+    let broken = 0;
     for (const f of Array.from(picked)) {
-      const bytes = new Uint8Array(await f.arrayBuffer());
-      const format = detectFormat(bytes);
-      if (!format) {
-        skipped++;
-        continue;
+      // one damaged file is reported and skipped, it does not lose the others picked with it
+      try {
+        const bytes = new Uint8Array(await f.arrayBuffer());
+        const format = detectFormat(bytes);
+        if (!format) {
+          skipped++;
+          continue;
+        }
+        added.push({ id: nextId.current++, name: f.name, bytes, format, tags: readTags(bytes, format), dirty: false });
+      } catch {
+        broken++;
       }
-      added.push({ id: nextId.current++, name: f.name, bytes, format, tags: readTags(bytes, format), dirty: false });
     }
     setItems((prev) => [...prev, ...added]);
     if (added.length) setActive((a) => a ?? added[0].id);
-    setMessage(skipped ? { tone: "warn", text: `${skipped} file saltati: formato non supportato (sono ammessi MP3, FLAC e WAV).` } : null);
+    const problems = [
+      skipped && `${skipped} file saltati: formato non supportato (sono ammessi MP3, FLAC e WAV).`,
+      broken && `${broken} file non leggibili: i metadati sono danneggiati.`,
+    ].filter(Boolean);
+    setMessage(problems.length ? { tone: "warn", text: problems.join(" ") } : null);
   };
 
   const patch = (id: number, change: Partial<Tags>) =>
