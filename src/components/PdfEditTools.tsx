@@ -126,13 +126,19 @@ export function PdfWatermark() {
   const pdf = state.pdf;
   useEffect(() => {
     if (!pdf || (kind === "image" && !image) || (kind === "text" && !text.trim())) return setPreview(null);
+    // a build that finishes after a newer one has started is thrown away
+    let cancelled = false;
     const timer = setTimeout(() => {
       build(pdf).then((bytes) => {
+        if (cancelled) return;
         setPreview(bytes);
         setProblem(null);
-      }, (e) => setProblem(drawError(e)));
+      }, (e) => !cancelled && setProblem(drawError(e)));
     }, 400);
-    return () => clearTimeout(timer);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [pdf, kind, text, font, size, color, image, scale, opacity, angle, layout, pages]);
 
   const ready = kind === "text" ? !!text.trim() : !!image;

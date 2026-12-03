@@ -25,3 +25,7 @@ test("clearPersisted forgets only the keys of fields that are mounted", async ()
   clearPersisted(); // nothing is mounted in a plain test run
   assert.equal(store.size, 2);
 });
+
+test("a saved null never replaces an object", () => {
+  assert.deepEqual(parseSaved("null", {}), {});
+});

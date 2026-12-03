@@ -30,7 +30,7 @@ export function parseSaved<T>(raw: string | null, initial: T): T {
   if (raw === null) return initial;
   try {
     const parsed: unknown = JSON.parse(raw);
-    return typeof parsed === typeof initial ? (parsed as T) : initial;
+    return parsed !== null && typeof parsed === typeof initial ? (parsed as T) : initial;
   } catch {
     return initial;
   }

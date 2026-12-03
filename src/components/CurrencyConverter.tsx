@@ -83,7 +83,7 @@ export default function CurrencyConverter() {
         <TextInput type="number" inputMode="decimal" step="any" min="0" max="1000000000000" decimals={2} value={amount} onChange={(e) => setAmount(e.target.value)} prefixText={CURRENCIES[from].symbol} />
       </Field>
 
-      <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2 [&>*]:min-w-0">
         <Field label="Da">
           <Select value={from} onChange={(e) => setFrom(e.target.value)}>
             {BY_NAME.map(([code, c]) => <option key={code} value={code}>{code} · {c.name}</option>)}
@@ -109,11 +109,11 @@ export default function CurrencyConverter() {
       />
 
       <div className={cx("p-3 space-y-2", u.panel)}>
-        <div className="grid grid-cols-[auto_1fr_1fr_1fr] items-center gap-x-3 gap-y-1.5 text-xs">
+        <div className="grid grid-cols-[auto_repeat(3,minmax(0,1fr))] items-center gap-x-3 gap-y-1.5 text-xs [&>*]:min-w-0">
           <span />
           <span className={cx("px-2 text-right font-medium", u.subtle)}>Tasso di cambio</span>
           <span className={cx("px-2 text-right font-medium", u.subtle)}>Oggi</span>
-          <div className="flex items-center justify-end gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1">
             <span className={cx("font-medium", u.subtle)}>Valeva nel</span>
             <div className="w-24">
               <Select value={String(thenYear)} onChange={(e) => setThenYear(Number(e.target.value))} aria-label="Anno del confronto">

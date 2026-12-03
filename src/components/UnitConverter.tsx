@@ -50,7 +50,7 @@ function UnitCategory({ category, value, setValue }: { category: string; value: 
         <TextInput type="number" inputMode="decimal" step="any" min={lowest} max={1e12} decimals={6} value={value} onChange={(e) => setValue(e.target.value)} suffixText={fromSymbol} />
       </Field>
 
-      <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2 [&>*]:min-w-0">
         <Field label="Da">
           <Select value={from} onChange={(e) => setFrom(e.target.value)}>
             {keys.map((k) => <option key={k} value={k}>{cat.units[k].name} ({cat.units[k].symbol})</option>)}
