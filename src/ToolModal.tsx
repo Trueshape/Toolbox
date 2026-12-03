@@ -1,7 +1,7 @@
 import type React from "react";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, ChevronLeft, ChevronRight, Info, Pencil, RotateCcw, Settings, X } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Info, Pencil, RotateCcw, Settings, Star, X } from "lucide-react";
 import { getThemeClasses, getToolModalSize, type Theme } from "./theme";
 import type { ToolItem } from "./tools/registry";
 import { UiContext, UI_TOKENS } from "./ui/tokens";
@@ -32,6 +32,8 @@ interface ToolModalProps {
   onReset: (run: () => void) => void;
   showInfo: boolean;
   onToggleInfo: () => void;
+  isFavorite: boolean;
+  onToggleFavorite: () => void;
 }
 
 export default function ToolModal({
@@ -51,6 +53,8 @@ export default function ToolModal({
   onReset,
   showInfo,
   onToggleInfo,
+  isFavorite,
+  onToggleFavorite,
 }: ToolModalProps) {
   const tc = getThemeClasses(activeTheme);
   const { t, toolText } = useI18n();
@@ -234,6 +238,17 @@ export default function ToolModal({
                   id="btn-toggle-info"
                 >
                   <Info className="w-4 h-4" />
+                </button>
+
+                <button
+                  onClick={onToggleFavorite}
+                  className={`p-1.5 transition-colors border ${tc.borderClass} ${tc.btnClassic} ${isFavorite ? `${UI_TOKENS[activeTheme].accent} border-current` : ""}`}
+                  title={isFavorite ? t("fav_remove") : t("fav_add")}
+                  aria-label={isFavorite ? t("fav_remove") : t("fav_add")}
+                  aria-pressed={isFavorite}
+                  id="btn-toggle-favorite"
+                >
+                  <Star className="w-4 h-4" fill={isFavorite ? "currentColor" : "none"} />
                 </button>
 
                 <button

@@ -7,6 +7,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
   pdf: "PDF",
   produttivita: "Produttività",
   creative: "Utilità",
+  preferiti: "Preferiti",
 };
 
 export type Theme = "artistic" | "immersive" | "sophisticated";

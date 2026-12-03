@@ -17,6 +17,7 @@ import {
   Image as ImageIcon,
   Type as TypeIcon,
   FileText,
+  Star,
 } from "lucide-react";
 import { CATEGORY_ORDER, TOOLS, type ToolItem } from "./tools/registry";
 import { CATEGORY_LABELS, getThemeClasses, type Theme } from "./theme";
@@ -29,6 +30,7 @@ interface LandingProps {
   customToolNames: Record<string, string>;
   setCustomToolNames: React.Dispatch<React.SetStateAction<Record<string, string>>>;
   onOpenTool: (id: string) => void;
+  favorites: string[];
 }
 
 const getCategoryIcon = (category: string) => {
@@ -47,6 +49,8 @@ const getCategoryIcon = (category: string) => {
       return Palette;
     case "pdf":
       return FileText;
+    case "preferiti":
+      return Star;
     default:
       return Timer;
   }
@@ -94,6 +98,7 @@ export default function Landing({
   customToolNames,
   setCustomToolNames,
   onOpenTool,
+  favorites,
 }: LandingProps) {
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [activeTab, setActiveTab] = useState<string>("all");
@@ -131,12 +136,14 @@ export default function Landing({
 
   // Always sort the tools alphabetically by name (taking custom names into account)
   const orderedTools = [...TOOLS].sort(byName);
+  // Favorites mix categories: they are listed by name only
+  const favoriteTools = TOOLS.filter((tool) => favorites.includes(tool.id)).sort((a, b) => nameOf(a).localeCompare(nameOf(b), LOCALES[lang]));
 
   // Filter tools based on query and selected category tab
-  const filteredTools = orderedTools.filter((tool) => {
+  const filteredTools = (activeTab === "preferiti" ? favoriteTools : orderedTools).filter((tool) => {
     const query = searchQuery.toLowerCase();
     const matchesSearch = nameOf(tool).toLowerCase().includes(query) || toolText(tool).description.toLowerCase().includes(query);
-    const matchesTab = activeTab === "all" || tool.category === activeTab;
+    const matchesTab = activeTab === "all" || activeTab === "preferiti" || tool.category === activeTab;
     return matchesSearch && matchesTab;
   });
 
@@ -327,7 +334,7 @@ export default function Landing({
               </p>
             </div>
 
-            <div className={`${tc.gridContainer} min-[1500px]:grid-cols-7! min-[1500px]:w-full min-[1500px]:max-w-none!`}>
+            <div className={`${tc.gridContainer} min-[1500px]:grid-cols-8! min-[1500px]:w-full min-[1500px]:max-w-none!`}>
               {[
                 {
                   id: "calcolo",
@@ -378,10 +385,16 @@ export default function Landing({
                   icon: FileText,
                   count: TOOLS.filter(t => t.category === "pdf").length,
                 },
-              ].sort((x, y) => CATEGORY_ORDER.indexOf(x.id as ToolItem["category"]) - CATEGORY_ORDER.indexOf(y.id as ToolItem["category"])).map((category, index) => {
+              ].sort((x, y) => CATEGORY_ORDER.indexOf(x.id as ToolItem["category"]) - CATEGORY_ORDER.indexOf(y.id as ToolItem["category"])).concat({
+                id: "preferiti",
+                name: t("nav_preferiti"),
+                description: "",
+                icon: Star,
+                count: favoriteTools.length,
+              }).map((category, index) => {
                 const Icon = category.icon;
                 const formattedIndex = String(index + 1).padStart(2, "0");
-                const categoryTools = TOOLS.filter(t => t.category === category.id).sort(byName);
+                const categoryTools = category.id === "preferiti" ? favoriteTools : TOOLS.filter(t => t.category === category.id).sort(byName);
                 return (
                   <motion.div
                     key={category.id}
@@ -439,6 +452,8 @@ export default function Landing({
                             </span>
                           </div>
                         ))
+                      ) : category.id === "preferiti" ? (
+                        <p className="text-[11px] font-mono text-zinc-500 leading-relaxed">{t("fav_empty")}</p>
                       ) : null}
                     </div>
                   </motion.div>

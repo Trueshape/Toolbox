@@ -83,6 +83,21 @@ export default function App() {
     return {};
   });
 
+  // Favorite tools, remembered between visits
+  const [favorites, setFavorites] = useState<string[]>(() => {
+    try {
+      const saved = JSON.parse(readStorage("utilita365_favorites") || "[]");
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  });
+  useEffect(() => {
+    writeStorage("utilita365_favorites", JSON.stringify(favorites));
+  }, [favorites]);
+  const toggleFavorite = (id: string) =>
+    setFavorites((prev) => (prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id]));
+
   const [editingToolName, setEditingToolName] = useState<boolean>(false);
   const [tempToolName, setTempToolName] = useState<string>("");
 
@@ -178,6 +193,7 @@ export default function App() {
         customToolNames={customToolNames}
         setCustomToolNames={setCustomToolNames}
         onOpenTool={setActiveToolId}
+        favorites={favorites}
       />
 
       <ToolModal
@@ -197,6 +213,8 @@ export default function App() {
         onReset={(run) => guard(run, true)}
         showInfo={showInfo}
         onToggleInfo={() => setShowInfo((v) => !v)}
+        isFavorite={!!activeToolId && favorites.includes(activeToolId)}
+        onToggleFavorite={() => activeToolId && toggleFavorite(activeToolId)}
       />
 
       {pending && (
