@@ -3,7 +3,7 @@ import { CATEGORY_ORDER, TOOLS } from "./tools/registry";
 import { getThemeClasses, type Theme } from "./theme";
 import Landing from "./Landing";
 import ToolModal from "./ToolModal";
-import { I18nContext, LOCALES, makeI18n, type Lang } from "./i18n";
+import { I18nContext, LANGS, LOCALES, makeI18n, type Lang } from "./i18n";
 import { UnsavedContext } from "./ui/unsaved";
 import { parseSaved } from "./lib/persist";
 
@@ -65,7 +65,7 @@ export default function App() {
   // Interface language, remembered between visits
   const [lang, setLang] = useState<Lang>(() => {
     const saved = readStorage("utilita365_lang");
-    return saved === "en" || saved === "es" || saved === "de" || saved === "fr" ? saved : "it";
+    return LANGS.find((l) => l.code === saved)?.code ?? "it";
   });
   useEffect(() => {
     writeStorage("utilita365_lang", lang);

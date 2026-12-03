@@ -829,7 +829,7 @@ export function LangMenu<T extends string>({
         <Flag code={current.flag} />
       </button>
       {open && (
-        <ul role="listbox" className={cx("absolute left-0 md:left-auto md:right-0 z-50 mt-2 w-48 overflow-hidden p-1.5 shadow-2xl", listClassName)}>
+        <ul role="listbox" className={cx("absolute -left-4 md:left-auto md:right-0 z-50 mt-2 grid w-max grid-flow-col grid-rows-4 auto-cols-fr gap-x-1 overflow-hidden p-1.5 shadow-2xl", listClassName)}>
           {options.map((o) => {
             const active = o.value === value;
             return (
@@ -837,7 +837,7 @@ export function LangMenu<T extends string>({
                 <button
                   type="button"
                   onClick={() => { onChange(o.value); setOpen(false); }}
-                  className={cx("flex w-full items-center gap-3 px-3 py-2 text-left text-xs transition-colors cursor-pointer", itemClassName(active))}
+                  className={cx("flex w-full items-center gap-2 px-2 sm:gap-3 sm:px-3 py-2 text-left text-xs transition-colors cursor-pointer", itemClassName(active))}
                 >
                   <Flag code={o.flag} />
                   <span className="flex-1">{o.label}</span>
@@ -857,9 +857,11 @@ const STRIPE_FLAGS: Record<string, { colors: string[]; vertical: boolean; weight
   fr: { colors: ["#0055a4", "#ffffff", "#ef4135"], vertical: true },
   de: { colors: ["#000000", "#dd0000", "#ffce00"], vertical: false },
   es: { colors: ["#aa151b", "#f1bf00", "#aa151b"], vertical: false, weights: [1, 2, 1] },
+  pt: { colors: ["#046a38", "#da291c"], vertical: true, weights: [2, 3] },
+  ru: { colors: ["#ffffff", "#0039a6", "#d52b1e"], vertical: false },
 };
 
-/** Small inline flag (it, fr, de, es, gb): no external request, and it looks the same on every OS. */
+/** Small inline flag (it, fr, de, es, pt, ru, jp, cn, gb): no external request, and it looks the same on every OS. */
 function Flag({ code }: { code: string }) {
   const cls = "h-3.5 w-5 shrink-0 rounded-[3px]";
   const stripes = STRIPE_FLAGS[code];
@@ -875,6 +877,23 @@ function Flag({ code }: { code: string }) {
           at += size;
           return <rect key={i} fill={color} x={stripes.vertical ? start : 0} y={stripes.vertical ? 0 : start} width={stripes.vertical ? size : 30} height={stripes.vertical ? 20 : size} />;
         })}
+      </svg>
+    );
+  }
+  if (code === "jp") {
+    return (
+      <svg viewBox="0 0 30 20" className={cls} aria-hidden>
+        <rect width="30" height="20" fill="#ffffff" />
+        <circle cx="15" cy="10" r="6" fill="#bc002d" />
+      </svg>
+    );
+  }
+  if (code === "cn") {
+    return (
+      <svg viewBox="0 0 30 20" className={cls} aria-hidden>
+        <rect width="30" height="20" fill="#ee1c25" />
+        <polygon points="5,2 6.2,5.6 10,5.6 6.9,7.8 8.1,11.4 5,9.2 1.9,11.4 3.1,7.8 0,5.6 3.8,5.6" fill="#ffff00" />
+        {[[10, 2], [12, 4], [12, 7], [10, 9]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="0.9" fill="#ffff00" />)}
       </svg>
     );
   }
