@@ -249,7 +249,8 @@ export const SAMPLE_PAGES = 6;
 export const SAMPLE_SIZE = { width: 595, height: 842 };
 
 /** Width of the page shown on the left of every tool built as page + options, and the grid that holds them: the same minimum height, so they open the same size. */
-export const EDITOR_STAGE = 360;
+// on a phone the page shrinks to the space inside the window (viewport minus the window's margins and padding)
+export const EDITOR_STAGE = typeof window === "undefined" ? 360 : Math.min(360, window.innerWidth - 76);
 export const EDITOR_GRID = "grid grid-cols-1 md:grid-cols-2 gap-6 md:min-h-[560px]";
 
 /** A made-up A4 page (grey lines in place of text) that stands in for a PDF while none is loaded. `width` is in px. */

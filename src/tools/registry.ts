@@ -494,7 +494,7 @@ export const TOOLS: ToolItem[] = [
   {
     id: "crypto_nasdaq",
     name: "Crypto Top 100 & Nasdaq",
-    description: "Andamento in tempo reale delle prime 100 criptovalute e i principali titoli azionari del NASDAQ.",
+    description: "Prime 100 criptovalute in tempo reale e principali titoli del NASDAQ con dati di esempio.",
     icon: Coins,
     colorClass: "border-amber-900/30 hover:border-amber-500/50",
     glowClass: "shadow-amber-950/20 hover:shadow-amber-500/5",
