@@ -28,6 +28,8 @@ const MAX_H_MM = 500;
 const MAX_V_MM = 150;
 // Leaves room in the window for the controls and the readout around the two rulers
 const verticalHeight = () => Math.max(120, Math.min(window.innerHeight - 560, 640));
+// On a phone the card is wider than the screen: it is calibrated on its short side, matched top to bottom
+const isNarrow = () => window.innerWidth < 768;
 
 export default function ScreenRuler() {
   const u = useUi();
@@ -39,6 +41,7 @@ export default function ScreenRuler() {
   const [vMarker, setVMarker] = useState<number | null>(null); // px from the top edge of the vertical ruler
   const [width, setWidth] = useState(0);
   const [height, setHeight] = useState(verticalHeight);
+  const [narrow, setNarrow] = useState(isNarrow);
   const boxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -52,7 +55,10 @@ export default function ScreenRuler() {
   }, [mode]);
 
   useEffect(() => {
-    const onResize = () => setHeight(verticalHeight());
+    const onResize = () => {
+      setHeight(verticalHeight());
+      setNarrow(isNarrow());
+    };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
@@ -185,14 +191,16 @@ export default function ScreenRuler() {
       ) : (
         <>
           <Notice tone="empty">
-            Appoggia una carta di credito (o bancomat, tessera sanitaria, carta d'identità) sul rettangolo, allineata all'angolo in alto a sinistra. Muovi il cursore finché i bordi combaciano.
+            {narrow
+              ? "Appoggia una carta di credito (o bancomat, tessera sanitaria, carta d'identità) in orizzontale sul rettangolo, allineata all'angolo in alto a sinistra: la parte che esce dallo schermo a destra non conta. Muovi il cursore finché il bordo in basso combacia."
+              : "Appoggia una carta di credito (o bancomat, tessera sanitaria, carta d'identità) sul rettangolo, allineata all'angolo in alto a sinistra. Muovi il cursore finché i bordi combaciano."}
           </Notice>
           <div
-            className="rounded-[3mm] border-2"
-            style={{ width: CARD_W_MM * draft, height: CARD_H_MM * draft, borderColor: u.accentHex }}
+            className={narrow ? "rounded-l-[3mm] border-2 border-r-0" : "rounded-[3mm] border-2"}
+            style={{ width: narrow ? "100%" : CARD_W_MM * draft, height: CARD_H_MM * draft, borderColor: u.accentHex }}
             aria-label="Rettangolo di calibrazione"
           />
-          <Slider label="Dimensione" value={draft} min={2} max={12} step={0.005} onChange={setDraft} display={`${Math.round(CARD_W_MM * draft)} px`} />
+          <Slider label="Dimensione" value={draft} min={2} max={12} step={0.005} onChange={setDraft} display={`${Math.round((narrow ? CARD_H_MM : CARD_W_MM) * draft)} px`} />
           <div className="flex flex-wrap gap-2">
             <Button onClick={() => setDraft((d) => Math.max(2, d - 0.01))}>− Rimpicciolisci</Button>
             <Button onClick={() => setDraft((d) => Math.min(12, d + 0.01))}>+ Ingrandisci</Button>
