@@ -153,7 +153,7 @@ export default function Landing({
       <header className={`min-h-20 py-3 ${tc.headerBg} relative flex flex-wrap md:flex-nowrap items-center justify-between gap-x-4 gap-y-3 px-6 sm:px-8 shrink-0 z-30`}>
         <div className="flex flex-none items-baseline gap-4 whitespace-nowrap">
           <h1 className={tc.headerTitle}>
-            {activeTheme === "immersive" ? "IL SITO È MIO" : "Il sito è mio"}
+            {activeTheme === "immersive" ? "TOOLBOX" : "Toolbox"}
           </h1>
           <span className={`${tc.headerSubtitle} hidden min-[1700px]:inline-block`}>
             {activeTheme === "artistic" ? "Sistemi Quotidiani v1.0" : activeTheme === "immersive" ? "KERNEL_V1.0 // ONLINE" : "Elegant Suite v1.0"}

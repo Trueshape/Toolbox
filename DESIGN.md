@@ -1,5 +1,5 @@
 ---
-name: Il sito è mio
+name: Toolbox
 description: Raccolta di strumenti da browser, un'unica interfaccia scura in tre stili selezionabili.
 colors:
   accent-indaco: "#615fff"
@@ -108,7 +108,7 @@ components:
     padding: "{spacing.modal}"
 ---
 
-# Design System: Il sito è mio
+# Design System: Toolbox
 
 ## Overview
 
