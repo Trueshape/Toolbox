@@ -182,17 +182,7 @@ export default function Landing({
             ariaLabel={t("language")}
             triggerClassName="h-[30px] w-[30px] opacity-80 hover:opacity-100 transition-opacity"
             listClassName={`rounded border ${tc.borderClass} ${activeTheme === "immersive" ? "bg-[#030812]" : activeTheme === "sophisticated" ? "bg-slate-900" : "bg-[#0a0a0a]"}`}
-            itemClassName={(active) =>
-              `rounded ${
-                active
-                  ? activeTheme === "immersive"
-                    ? "bg-emerald-950/30 text-emerald-300"
-                    : activeTheme === "sophisticated"
-                    ? "bg-slate-800 text-violet-200"
-                    : "bg-zinc-900 text-zinc-100"
-                  : "hover:bg-zinc-900/40 text-zinc-500 hover:text-zinc-200"
-              }`
-            }
+            itemClassName="rounded hover:bg-zinc-900/40 text-zinc-500 hover:text-zinc-200"
           />
       {/* Theme Selector Dropdown */}
       <div className="relative w-full sm:w-auto">

@@ -800,7 +800,7 @@ export function LangMenu<T extends string>({
   ariaLabel: string;
   triggerClassName: string;
   listClassName: string;
-  itemClassName: (active: boolean) => string;
+  itemClassName: string;
 }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -830,22 +830,19 @@ export function LangMenu<T extends string>({
       </button>
       {open && (
         <ul role="listbox" className={cx("absolute -left-4 md:left-auto md:right-0 z-50 mt-2 grid w-max grid-flow-col grid-rows-4 auto-cols-fr gap-x-1 overflow-hidden p-1.5 shadow-2xl", listClassName)}>
-          {options.map((o) => {
-            const active = o.value === value;
-            return (
-              <li key={o.value} role="option" aria-selected={active}>
-                <button
-                  type="button"
-                  onClick={() => { onChange(o.value); setOpen(false); }}
-                  className={cx("flex w-full items-center gap-2 px-2 sm:gap-3 sm:px-3 py-2 text-left text-xs transition-colors cursor-pointer", itemClassName(active))}
-                >
-                  <Flag code={o.flag} />
-                  <span className="flex-1">{o.label}</span>
-                  {active && <Check className="h-3.5 w-3.5 text-zinc-400" />}
-                </button>
-              </li>
-            );
-          })}
+          {/* the language in use is the flag on the button: the list only offers the others */}
+          {options.filter((o) => o.value !== value).map((o) => (
+            <li key={o.value} role="option" aria-selected={false}>
+              <button
+                type="button"
+                onClick={() => { onChange(o.value); setOpen(false); }}
+                className={cx("flex w-full items-center gap-2 px-2 sm:gap-3 sm:px-3 py-2 text-left text-xs transition-colors cursor-pointer", itemClassName)}
+              >
+                <Flag code={o.flag} />
+                <span className="flex-1">{o.label}</span>
+              </button>
+            </li>
+          ))}
         </ul>
       )}
     </div>
