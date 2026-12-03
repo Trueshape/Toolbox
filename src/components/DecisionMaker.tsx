@@ -1,3 +1,4 @@
+// Decision maker tool: dice, coin flip and a random wheel over a list (lib/random.ts).
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { Coins, Dices, Disc3, ListTodo, Plus, Sparkles, X } from "lucide-react";

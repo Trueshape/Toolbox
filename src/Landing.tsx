@@ -1,3 +1,4 @@
+// Landing page: header with categories, language and style menus, search, category cards (Favorites last) and tool cards.
 import type React from "react";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";

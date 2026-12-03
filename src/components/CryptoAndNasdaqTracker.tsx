@@ -1,3 +1,4 @@
+// Crypto and NASDAQ tool: live top 100 cryptocurrencies from CoinGecko, NASDAQ stocks as static sample data.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, BarChart3, Coins, RefreshCw, Search } from "lucide-react";
 import { Segmented, Chips, Button, IconButton, TextInput, Panel, Notice, SectionTitle, Stack, cx, fmtNumber } from "../ui/kit";

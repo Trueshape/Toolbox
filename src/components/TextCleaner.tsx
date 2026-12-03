@@ -1,3 +1,4 @@
+// Find and replace tool, regular expressions included, and duplicate line removal (lib/textTools.ts).
 import { useMemo, useState } from "react";
 import { Trash2 } from "lucide-react";
 import { Field, TextArea, TextInput, Button, CopyButton, Segmented, Toggle, Notice, Stack } from "../ui/kit";

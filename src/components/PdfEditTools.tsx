@@ -1,3 +1,4 @@
+// PDF tools that add or change content: watermark, properties, add text, add images, form editor.
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Download, ImagePlus, Trash2 } from "lucide-react";

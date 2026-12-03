@@ -1,3 +1,4 @@
+// Barcode tool: Code 128 and EAN-13 with colors and height, saved as SVG or PNG (lib/barcode.ts).
 import { useMemo, useState } from "react";
 import { Download } from "lucide-react";
 import { Field, TextInput, Segmented, Slider, Toggle, Button, Panel, Notice, Stack, CopyButton, cx } from "../ui/kit";

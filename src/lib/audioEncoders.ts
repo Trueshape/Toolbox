@@ -1,3 +1,4 @@
+// Audio output formats: WAV and FLAC in-house, MP3 and OGG through wasm-media-encoders loaded on first use.
 import { encodeFlac, encodeWav } from "./audioOps";
 import type { Pcm } from "./audioOps";
 

@@ -1,3 +1,4 @@
+// Text to speech tool: reads text aloud with the device voices, in chunks (lib/speech.ts).
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Pause, Play, Square } from "lucide-react";
 import { Field, TextArea, Select, Slider, Button, Notice, Stack } from "../ui/kit";

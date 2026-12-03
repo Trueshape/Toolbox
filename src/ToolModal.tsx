@@ -1,3 +1,4 @@
+// Tool window: header (rename, reset, info, favorite, close), the open tool inside an error boundary, previous/next footer.
 import type React from "react";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";

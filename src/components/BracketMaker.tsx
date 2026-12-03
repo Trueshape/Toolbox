@@ -1,3 +1,4 @@
+// Bracket tool: single-elimination tournament for 2-256 players with seeding and byes, saved in the browser (lib/bracket.ts).
 import { useEffect, useMemo, useState } from "react";
 import { RotateCcw, Shuffle, Trophy } from "lucide-react";
 import { Field, TextArea, Button, Notice, Panel, Stack, SectionTitle, Toggle, cx } from "../ui/kit";

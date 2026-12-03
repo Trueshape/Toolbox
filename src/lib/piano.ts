@@ -1,3 +1,4 @@
+// Piano keyboard layout, note names and frequencies.
 const NAMES = ["Do", "Do#", "Re", "Re#", "Mi", "Fa", "Fa#", "Sol", "Sol#", "La", "La#", "Si"];
 const BLACK = new Set([1, 3, 6, 8, 10]);
 

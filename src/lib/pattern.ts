@@ -1,3 +1,4 @@
+// SVG pattern tiles: types, options and the SVG markup of each pattern.
 export type PatternType = "dots" | "grid" | "diagonal" | "waves" | "chevron" | "triangles" | "checker" | "plus";
 
 export const PATTERN_TYPES: PatternType[] = ["dots", "grid", "diagonal", "waves", "chevron", "triangles", "checker", "plus"];

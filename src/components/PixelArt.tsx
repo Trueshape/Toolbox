@@ -1,3 +1,4 @@
+// Pixel art tool: pixel size, adaptive or retro palettes and dithering.
 import { useEffect, useRef, useState } from "react";
 import { Download, Trash2 } from "lucide-react";
 import { Field, Chips, Segmented, Slider, Toggle, Button, IconButton, Panel, SectionTitle, Notice, Stack, Row } from "../ui/kit";

@@ -1,3 +1,4 @@
+// Scoreboard tool: points for 2-6 teams with undo and full screen, saved in the browser.
 import { useEffect, useRef, useState } from "react";
 import { Maximize, Minimize, Plus, RotateCcw, Undo2, X } from "lucide-react";
 import { Button, IconButton, TextInput, Notice, Stack, cx } from "../ui/kit";

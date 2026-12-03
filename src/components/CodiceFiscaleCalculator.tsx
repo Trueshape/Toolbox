@@ -1,3 +1,4 @@
+// Italian tax code tool: builds the codice fiscale from personal data and birthplace (lib/codiceFiscale.ts); hosts the reverse decoder.
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { Trash2 } from "lucide-react";

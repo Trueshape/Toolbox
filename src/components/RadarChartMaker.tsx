@@ -1,3 +1,4 @@
+// Radar chart tool: axes and values in a table, up to four series, saved as SVG or PNG (lib/radar.ts).
 import { useMemo, useState } from "react";
 import { Download, Plus, X } from "lucide-react";
 import { Field, TextInput, Chips, Button, IconButton, Panel, Notice, Stack, cx } from "../ui/kit";

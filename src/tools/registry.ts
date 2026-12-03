@@ -1,3 +1,4 @@
+// Tool registry: id, Italian name and description, category and lazily loaded component of every tool.
 import React, { useState, useEffect, lazy, Suspense } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {

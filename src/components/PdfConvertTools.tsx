@@ -1,3 +1,4 @@
+// PDF tools that convert: PDF to images or text, images to PDF, extract images, edit existing text.
 import { Fragment, useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, Download, Trash2 } from "lucide-react";
 import { PDFDocument, degrees } from "pdf-lib";

@@ -1,3 +1,4 @@
+// Circle tool: area, circumference, diameter and radius from any one of them.
 import { Fragment, useState } from "react";
 import { Field, TextInput, Panel, Row, Notice, Stack } from "../ui/kit";
 import { useUi } from "../ui/tokens";

@@ -1,3 +1,4 @@
+// Style tokens per theme (colors, fonts, borders) for the tools, and the context that provides them.
 import { createContext, useContext } from "react";
 import type { Theme } from "../theme";
 

@@ -1,3 +1,4 @@
+// Unit converter tool: one tab per quantity plus the data size tab (lib/units.ts).
 import { useState } from "react";
 import { ArrowLeftRight } from "lucide-react";
 import { useUi } from "../ui/tokens";

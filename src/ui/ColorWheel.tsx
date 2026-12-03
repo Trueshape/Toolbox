@@ -1,3 +1,4 @@
+// Color wheel (draggable or read-only) and harmony names, used by the color picker.
 import { useRef } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { hexToRgb, rgbToHsl } from "../lib/color";

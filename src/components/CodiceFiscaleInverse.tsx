@@ -1,3 +1,4 @@
+// Reverse codice fiscale: reads birth date, sex and birthplace back from a tax code; shown inside CodiceFiscaleCalculator.
 import { useState } from "react";
 import { Calendar, MapPin, Trash2, User } from "lucide-react";
 import { Field, TextInput, Button, Panel, Row, Notice, SectionTitle, CopyButton, Stack, cx } from "../ui/kit";

@@ -1,3 +1,4 @@
+// Animated drawing of the shape chosen in the geometry tool.
 import type { ReactNode } from "react";
 import type { ShapeId } from "../lib/geometry";
 import { useUi } from "./tokens";

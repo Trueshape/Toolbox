@@ -1,3 +1,4 @@
+// Color extractor tool: main colors of an image with percentages, HEX/RGB codes and CSS variables (lib/palette.ts).
 import { useMemo, useRef, useState } from "react";
 import type { MouseEvent } from "react";
 import { Trash2 } from "lucide-react";

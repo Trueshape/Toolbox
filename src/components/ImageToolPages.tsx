@@ -1,3 +1,4 @@
+// The three image tool pages (convert, resize, upscale), each with its own loaded image.
 import { useImageSource } from "../ui/ImageDrop";
 import ImageConverter from "./ImageConverter";
 import ImageResizer from "./ImageResizer";

@@ -1,3 +1,4 @@
+// Image palette extraction (main colors with shares) and nearest-color lookup.
 import { rgbToHex } from "./color";
 import type { Rgb } from "./color";
 

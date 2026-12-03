@@ -1,3 +1,4 @@
+// Age tool: exact age, weekday of birth and heartbeat stats (logic in lib/age.ts).
 import { useMemo } from "react";
 import { usePersisted } from "../lib/persist";
 import { computeAge, utcDay } from "../lib/age";

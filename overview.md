@@ -7,6 +7,37 @@
 - `src/theme.ts` — classi dei tre stili della landing (artistic, immersive, sophisticated) e categorie.
 - `src/tools/registry.ts` — elenco degli strumenti (nome, categoria, componente caricato in lazy).
 - `src/components/` — un file per strumento, tutti costruiti con il kit in `src/ui/`.
+- `src/i18n.tsx` — lingue dell'interfaccia (9): testi della pagina iniziale e della finestra, nomi e descrizioni degli strumenti, codici locale.
+- `src/components/AgeCalculator.tsx` — Età: età esatta, giorno della settimana di nascita e statistiche sui battiti (`src/lib/age.ts`).
+- `src/components/AspectRatioCalculator.tsx` — Aspect ratio: rapporti d'aspetto, ridimensionamento delle risoluzioni e anteprima dello schermo.
+- `src/components/BarcodeGenerator.tsx` — Codici a barre Code 128 ed EAN-13, in SVG o PNG (`src/lib/barcode.ts`).
+- `src/components/BmiCalculator.tsx` — Indice BMI: indice di massa corporea, peso ideale e stima del grasso corporeo.
+- `src/components/BracketMaker.tsx` — Tabellone a eliminazione da 2 a 256 partecipanti, salvato nel browser (`src/lib/bracket.ts`).
+- `src/components/CaseConverter.tsx` — Case converter: camelCase, snake_case, MAIUSCOLE e altri formati.
+- `src/components/CircleCalculator.tsx` — Circonferenza: area, circonferenza, diametro e raggio da una qualsiasi misura.
+- `src/components/CodiceFiscaleCalculator.tsx` — Codice fiscale dai dati anagrafici (`src/lib/codiceFiscale.ts`); contiene anche la lettura inversa.
+- `src/components/CodiceFiscaleInverse.tsx` — Lettura inversa del codice fiscale: data, sesso e luogo di nascita, mostrata dentro Codice fiscale.
+- `src/components/ColorExtractor.tsx` — Estrattore di colori: colori principali di un'immagine con percentuali, HEX/RGB e variabili CSS (`src/lib/palette.ts`).
+- `src/components/ColorPicker.tsx` — Tavolozza e picker: colore, codici HEX/RGB/HSL e armonie sulla ruota (`src/ui/ColorWheel.tsx`).
+- `src/components/CompoundInterestCalculator.tsx` — Interessi composti con versamenti periodici (`src/lib/compound.ts`).
+- `src/components/CryptoAndNasdaqTracker.tsx` — Crypto Top 100 in tempo reale (CoinGecko) e titoli NASDAQ con dati di esempio (`src/lib/marketData.ts`).
+- `src/components/CurrencyConverter.tsx` — Valuta: tassi in tempo reale (open.er-api.com, con tabella di riserva), potere d'acquisto e tassi storici.
+- `src/components/DecisionMaker.tsx` — Generatore di decisioni: dadi, moneta e ruota su un elenco (`src/lib/random.ts`).
+- `src/components/DiscordTimestamp.tsx` — Discord: timestamp Unix dinamici e formattazione della chat (`src/lib/discord.ts`).
+- `src/components/IbanValidator.tsx` — Validatore IBAN: formato e cifre di controllo MOD-97.
+- `src/components/ImageConverter.tsx` — pagina Converti immagini: formati di uscita e ridimensionamento (`src/lib/imageSize.ts`).
+- `src/components/ImageResizer.tsx` — pagina Ridimensiona immagini: risoluzione e qualità, con il peso del file risultante.
+- `src/components/ImageUpscaler.tsx` — pagina Ingrandisci immagini: ×2, ×3, ×4 con nitidezza e filtri, entro un limite di dimensione.
+- `src/components/MarkdownPreviewer.tsx` — Anteprima Markdown live e copia HTML (`src/lib/markdown.ts`, solo link sicuri).
+- `src/components/PasswordGenerator.tsx` — Generatore di password: caratteri casuali, frasi di parole e password pronunciabili (`src/lib/passwordModes.ts`).
+- `src/components/PixelArt.tsx` — Convertitore pixel art: dimensione del pixel, palette adattiva o retro e dithering.
+- `src/components/QrGenerator.tsx` — Generatore QR: testo, link e Wi-Fi, salvato in PNG (`src/lib/qr.ts`).
+- `src/components/ScientificCalculator.tsx` — Calcolatrice scientifica con memoria (`src/lib/calcEngine.ts`, `src/lib/calcState.ts`).
+- `src/components/Scoreboard.tsx` — Segnapunti da 2 a 6 squadre con annulla e schermo intero, salvato nel browser.
+- `src/components/SvgPatternGenerator.tsx` — Pattern SVG ripetuti con colori e rotazione, in SVG o PNG (`src/lib/pattern.ts`).
+- `src/components/TextDiff.tsx` — Confronto differenze riga per riga tra due testi.
+- `src/components/TipCalculator.tsx` — Conto ristorante: sconto, mancia e quota a persona (`src/lib/bill.ts`).
+- `src/components/WorldClock.tsx` — Orologio e fusi mondiali: otto fusi salvati nel browser e convertitore di orari (`src/lib/timeZones.ts`).
 - `src/ui/tokens.ts` — token di stile per tema (colori, font, bordi) usati dagli strumenti.
 - `src/ui/kit.tsx` — componenti condivisi: campi, bottoni, slider, pannelli, risultati, avvisi.
 - `src/ui/ColorWheel.tsx` — ruota dei colori (trascinabile con mouse o frecce, oppure solo di sola lettura) e nomi delle armonie.
@@ -63,7 +94,7 @@
 - `package.json` / `package-lock.json` — dipendenze e script (`dev`, `build`, `lint`).
 - `tsconfig.json` — config TypeScript (`npm run lint` = `tsc --noEmit`).
 - `.github/workflows/pages.yml` — build statico e deploy su GitHub Pages a ogni push su `main`.
-- `avvia.bat` — doppio clic per installare le dipendenze al primo avvio e far partire la versione locale (`npm run dev`, porta 5182).
+- `Avvia Toolbox.bat` — doppio clic: controlla che ci sia Node.js (se manca lo dice e apre la pagina per scaricarlo), installa le dipendenze al primo avvio e far partire la versione locale (`npm run dev`, porta 5182).
 - `.claude/launch.json` — configurazione del server di sviluppo (porta 5182) per l'anteprima nel browser di Claude.
 - `.nojekyll` — file vuoto: dice a GitHub Pages di non usare Jekyll.
 - `.gitignore` — esclude dipendenze, build, segreti (`.env`, chiavi) ed file di editor.
@@ -72,3 +103,6 @@
 - `decisions.md` — elenco delle scelte importanti.
 - `DESIGN.md` — sistema visivo del sito (token e regole), generato dal codice.
 - `.impeccable/` — dati di Impeccable: `design.json` (supporto a DESIGN.md) e `critique/` (archivio delle critiche).
+- `overview.md` — questo file: una riga per ogni file del progetto.
+- `.impeccable/design.json` — dati del sistema di design (colori, caratteri) generati dalla skill impeccable insieme a `DESIGN.md`.
+- `.impeccable/critique/2026-11-04T11-29-28Z__src.md` — report della critica di design del 4 novembre 2026 (storico, descrive il sito com'era allora).

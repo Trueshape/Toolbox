@@ -1,3 +1,4 @@
+// Randomize list tool: shuffles lines and optionally keeps the first N.
 import { useState } from "react";
 import { Shuffle, Trash2 } from "lucide-react";
 import { Field, TextArea, TextInput, Button, CopyButton, Toggle, Notice, Stack } from "../ui/kit";

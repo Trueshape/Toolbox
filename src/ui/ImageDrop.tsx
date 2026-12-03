@@ -1,3 +1,4 @@
+// Image drop zone and useImageSource hook, shared by the image tools.
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, DragEvent } from "react";
 import { ImagePlus } from "lucide-react";

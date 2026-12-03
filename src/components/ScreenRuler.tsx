@@ -1,3 +1,4 @@
+// On-screen ruler tool: calibrated with a bank card (short side on narrow screens), cm or inch rulers with markers.
 import { useEffect, useRef, useState } from "react";
 import { Button, Notice, Segmented, Slider, Stack, cx } from "../ui/kit";
 import { useUi } from "../ui/tokens";

@@ -1,3 +1,4 @@
+// Pure barcode encoding: Code 128 and EAN-13 modules and check digits.
 export type BarcodeType = "code128" | "ean13";
 
 export type BarcodeResult = { modules: number[]; label: string } | { error: string };

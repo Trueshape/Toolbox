@@ -1,3 +1,4 @@
+// Shows a reload message in place of a tool that fails to load or crashes.
 import { Component } from "react";
 import type { ReactNode } from "react";
 import { Button, Notice, Stack } from "./kit";

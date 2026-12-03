@@ -1,3 +1,4 @@
+// Shapes of the geometry tool: fields and formulas for perimeter, area, surface and volume.
 export type ShapeId = "square" | "rectangle" | "triangle" | "box" | "cylinder" | "sphere";
 
 export interface ShapeField {

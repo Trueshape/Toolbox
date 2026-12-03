@@ -1,3 +1,4 @@
+// Text to ASCII art tool: giant letters from a 5x7 font, with character, size and spacing options (lib/asciiArt.ts).
 import { useMemo, useState } from "react";
 import { Download } from "lucide-react";
 import { Field, TextArea, TextInput, Chips, Segmented, Slider, Toggle, Button, CopyButton, Panel, SectionTitle, Notice, Stack } from "../ui/kit";

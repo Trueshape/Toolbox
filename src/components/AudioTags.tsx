@@ -1,3 +1,4 @@
+// Audio tags tool: edit album, artist, title, genre, year, track and lyrics of MP3, FLAC and WAV (lib/audioTags.ts).
 import { useRef, useState } from "react";
 import { Music } from "lucide-react";
 import { Button, Field, TextArea, TextInput, Notice, Stack } from "../ui/kit";

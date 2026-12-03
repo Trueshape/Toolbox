@@ -1,3 +1,4 @@
+// Currency tool: live exchange rates (open.er-api.com, fallback table), past purchasing power and historical rates.
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { ArrowLeftRight, RefreshCw } from "lucide-react";
 import { Field, TextInput, Select, IconButton, HeaderAction, ResultCard, Row, Panel, SectionTitle, Notice, Stack, cx, fmtNumber } from "../ui/kit";

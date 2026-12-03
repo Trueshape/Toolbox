@@ -1,3 +1,4 @@
+// Image upscaler: x2/x3/x4 resampling with sharpening and filters, capped at a safe output size.
 import { useEffect, useState } from "react";
 import { Download, Trash2 } from "lucide-react";
 import { Field, Chips, Slider, Button, IconButton, Panel, SectionTitle, Notice, Stack, Row, cx } from "../ui/kit";

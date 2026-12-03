@@ -1,3 +1,4 @@
+// Italian provinces tool: abbreviation, region, phone prefix and postal code of each capoluogo (lib/italyCodes.ts).
 import { CopyButton, Notice, Stack, cx } from "../ui/kit";
 import { useUi } from "../ui/tokens";
 import { LookupTable } from "../ui/LookupTable";

@@ -1,3 +1,4 @@
+// Handwriting to font tool: printable sheet, reads the photo of the filled sheet and builds a .ttf font.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Download, FileImage, Trash2, Undo2 } from "lucide-react";
 import * as opentype from "opentype.js";

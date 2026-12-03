@@ -1,7 +1,7 @@
 # Decisioni
 
-- 2026-10-16 — Sito statico senza build (solo `index.html`) — GitHub Pages lo serve direttamente, nessun passo di compilazione da mantenere.
-- 2026-10-16 — Pubblicazione da branch `main`, cartella root — configurazione più semplice rispetto a GitHub Actions per un sito statico.
+- 2026-10-16 — Sito statico senza build (solo `index.html`) — GitHub Pages lo serve direttamente, nessun passo di compilazione da mantenere. *Superata:* il sito ora è una build Vite (vedi le righe seguenti).
+- 2026-10-16 — Pubblicazione da branch `main`, cartella root — configurazione più semplice rispetto a GitHub Actions per un sito statico. *Superata:* ora pubblica il workflow `.github/workflows/pages.yml` (GitHub Actions) a ogni push su `main`, perché serve compilare la build Vite.
 - 2026-10-16 — Aggiunto `.nojekyll` — evita che Jekyll ignori file o cartelle che iniziano con `_`.
 - 2026-10-16 — Sito pubblico = build Vite (React + TypeScript) pubblicata su Pages; il server Express con il traduttore resta solo locale — gli strumenti sono React, il build statico è l'unico modo per servirli su Pages.
 - 2026-10-16 — Endpoint `/api/translate` protetto con limite di 20 richieste/min per IP, testo max 5000 caratteri e whitelist delle lingue — evita consumo incontrollato della quota Gemini se il server viene esposto.
@@ -132,3 +132,7 @@
 - 2026-12-03 — Il sito si chiama Toolbox (titolo nell'header, «TOOLBOX» nello stile Immersive, titolo della scheda del browser), non più «Il sito è mio» e «Utilita365 - Daily Tools». Le chiavi `utilita365_*` nel browser restano così, altrimenti chi usa già il sito perderebbe tema, lingua, nomi personalizzati, preferiti e dati salvati.
 - 2026-12-03 — Lingue: aggiunti portoghese (pt-PT), giapponese, russo e cinese semplificato (zh-CN), per un totale di 9; ordine nel menu: Italiano, English, Français, Deutsch, Español, Português, 日本語, Русский, 中文. Come per le altre lingue sono tradotti l'interfaccia della pagina iniziale e della finestra, e nomi e descrizioni dei 64 strumenti; il contenuto degli strumenti resta in italiano. Il menu della lingua è a colonne da 4 voci (3 colonne: 4, 4, 1), con voci più strette e spostato a sinistra su mobile per stare in 375 px. Le bandiere nuove sono SVG in linea (`Flag` in `src/ui/kit.tsx`).
 - 2026-12-03 — Il menu della lingua non elenca la lingua in uso (si vede già dalla bandiera sul pulsante): restano 8 voci, 2 colonne da 4. Tolto il segno di spunta e lo stile della voce attiva; `itemClassName` di `LangMenu` ora è una stringa.
+- 2026-12-03 — Repo GitHub pubblico, eccezione a `REQUIREMENTS.md` (che chiede repo privati) — GitHub Pages gratuito pubblica solo da repo pubblici. Regola generale dell'utente: i progetti su GitHub Pages sono sempre pubblici.
+- 2026-12-03 — Niente shadcn/ui, eccezione a `REQUIREMENTS.md` — il sito ha già un kit suo (`src/ui/kit.tsx`, `src/ui/tokens.ts`) con i tre stili, coerente su tutti i 64 strumenti; rifarlo con shadcn non porterebbe nulla all'utente.
+- 2026-12-03 — Niente Esporta/Importa dei dati — è un sito di strumenti: quello che salva nel browser (preferiti, nomi personalizzati, ultimi valori, tabelloni, segnapunti, font a mano, calibrazione del righello) è comodità, non dati da proteggere. Il README spiega dove sta.
+- 2026-12-03 — File di avvio rinominato `Avvia Toolbox.bat` (nome unico tra i progetti, come chiede `REQUIREMENTS.md`); se Node.js manca lo dice e apre https://nodejs.org/ invece di fermarsi con un errore di `npm`.

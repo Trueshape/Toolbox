@@ -1,3 +1,4 @@
+// Compound interest tool: growth over time with periodic deposits (lib/compound.ts).
 import { useMemo, useState } from "react";
 import { Field, TextInput, Chips, ResultCard, Panel, Stat, Notice, Stack } from "../ui/kit";
 import { useUi } from "../ui/tokens";

@@ -1,3 +1,4 @@
+// Text to binary tool: binary, hex, decimal or octal UTF-8 codes and back (lib/textCodes.ts).
 import { useMemo, useState } from "react";
 import { Trash2 } from "lucide-react";
 import { Field, TextArea, Button, CopyButton, Segmented, Notice, Stack } from "../ui/kit";

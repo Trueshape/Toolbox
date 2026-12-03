@@ -1,3 +1,4 @@
+// Interface languages: UI strings and tool names/descriptions for the 9 languages, locale codes and the i18n context.
 import { createContext, useContext } from "react";
 import type { ToolItem } from "./tools/registry";
 

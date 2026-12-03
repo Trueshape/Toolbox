@@ -1,3 +1,4 @@
+// Morse code tool: text to Morse and back (lib/morse.ts).
 import { useState } from "react";
 import { Trash2 } from "lucide-react";
 import { Field, TextArea, Button, CopyButton, Notice, Stack } from "../ui/kit";

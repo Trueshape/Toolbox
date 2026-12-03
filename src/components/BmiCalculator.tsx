@@ -1,3 +1,4 @@
+// BMI tool: body mass index, ideal weight and body fat estimate.
 import { useState } from "react";
 import { Field, Segmented, Slider, Row, Notice, Stack, cx, fmtNumber } from "../ui/kit";
 import { useUi } from "../ui/tokens";

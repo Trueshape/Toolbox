@@ -1,3 +1,4 @@
+// Image resizer: lower resolution and/or quality with the resulting file size.
 import { useEffect, useState } from "react";
 import { Download, Trash2 } from "lucide-react";
 import { Field, TextInput, Toggle, Chips, Segmented, Slider, Button, IconButton, Panel, SectionTitle, Notice, Stack, Row, cx } from "../ui/kit";

@@ -1,3 +1,4 @@
+// Restaurant bill tool: discount, tip and split per person (lib/bill.ts).
 import { useState } from "react";
 import { Euro, Percent, Users } from "lucide-react";
 import { Field, TextInput, Chips, ResultCard, Row, Notice, Stack, cx } from "../ui/kit";

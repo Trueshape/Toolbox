@@ -1,3 +1,4 @@
+// Estimated time tool: total duration and end time from the speed so far (lib/eta.ts).
 import { useEffect, useMemo, useState } from "react";
 import { DatePicker, Field, TextInput, Chips, ResultCard, Row, Panel, Notice, Stack } from "../ui/kit";
 import { UNIT_MS, computeEta, formatDuration } from "../lib/eta";

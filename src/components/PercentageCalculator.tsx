@@ -1,3 +1,4 @@
+// Percentages tool: the four common percentage questions (lib/percent.ts).
 import { useState } from "react";
 import { ArrowLeftRight } from "lucide-react";
 import { Field, TextInput, IconButton, ResultCard, Notice, Stack, fmtNumber } from "../ui/kit";

@@ -1,3 +1,4 @@
+// Password generator tool: random characters, passphrases and pronounceable passwords with crypto-grade randomness (lib/passwordModes.ts).
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { RotateCw, ShieldCheck } from "lucide-react";
 import { Slider, Toggle, Panel, IconButton, CopyButton, Notice, Stack, Chips, Field, cx } from "../ui/kit";

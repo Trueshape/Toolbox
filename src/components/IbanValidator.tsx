@@ -1,3 +1,4 @@
+// IBAN tool: checks format and MOD-97 check digits.
 import { useMemo, useState } from "react";
 import { ShieldAlert, ShieldCheck } from "lucide-react";
 import { Field, TextInput, Chips, Panel, Row, SectionTitle, CopyButton, Notice, Stack, cx } from "../ui/kit";

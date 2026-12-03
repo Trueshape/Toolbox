@@ -1,3 +1,4 @@
+// PDF page tools: merge, split, remove, rotate and reorder pages (pdf-lib).
 import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Download, RotateCcw, RotateCw, Trash2, X } from "lucide-react";

@@ -1,3 +1,4 @@
+// Virtual piano tool: three octaves with mouse, touch or keyboard, Web Audio voices (lib/piano.ts).
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Field, Chips, Slider, Notice, Stack, cx } from "../ui/kit";
 import { useUi } from "../ui/tokens";

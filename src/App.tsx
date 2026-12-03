@@ -1,3 +1,4 @@
+// App root: theme, language, favorites and custom tool names (saved in the browser), unsaved-work guard, landing page and tool window.
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { CATEGORY_ORDER, TOOLS } from "./tools/registry";
 import { getThemeClasses, type Theme } from "./theme";

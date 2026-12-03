@@ -1,3 +1,4 @@
+// Inflation tool: what a past amount is worth today in euro, dollars, yen or lire (lib/inflation.ts).
 import { useMemo, useState } from "react";
 import { Field, TextInput, Select, ResultCard, Stat, Notice, Stack } from "../ui/kit";
 import { adjust, yearRange, type InflationCurrency } from "../lib/inflation";

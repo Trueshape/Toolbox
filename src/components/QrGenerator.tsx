@@ -1,3 +1,4 @@
+// QR code tool: text, links and Wi-Fi credentials, saved as PNG (lib/qr.ts).
 import { useMemo, useState } from "react";
 import { Download, QrCode, Type, Wifi } from "lucide-react";
 import { Field, TextInput, TextArea, Select, Segmented, Chips, Button, Panel, Notice, Stack } from "../ui/kit";

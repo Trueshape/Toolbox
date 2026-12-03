@@ -1,3 +1,4 @@
+// Case converter tool: camelCase, snake_case, UPPERCASE and other text cases.
 import { useState } from "react";
 import { Trash2 } from "lucide-react";
 import { Notice, TextArea, Button, CopyButton, SectionTitle, Stat, Panel, Stack } from "../ui/kit";

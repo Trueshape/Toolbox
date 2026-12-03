@@ -1,3 +1,4 @@
+// Geometry tool: perimeter, area, surface and volume of 2D and 3D shapes (lib/geometry.ts).
 import { useState } from "react";
 import { Field, TextInput, Chips, Panel, Row, Notice, Stack } from "../ui/kit";
 import { useUi } from "../ui/tokens";

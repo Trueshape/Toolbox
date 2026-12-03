@@ -1,3 +1,4 @@
+// Color palette and picker tool: pick a color, HEX/RGB/HSL codes and harmony palettes on a color wheel.
 import { useState } from "react";
 import { Notice, Field, TextInput, Slider, Panel, SectionTitle, Stack, useCopy, cx, CopyButton } from "../ui/kit";
 import { ColorWheel, HARMONY_NAMES } from "../ui/ColorWheel";

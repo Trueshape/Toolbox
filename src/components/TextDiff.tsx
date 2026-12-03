@@ -1,3 +1,4 @@
+// Text diff tool: line-by-line comparison with added, removed and changed parts highlighted.
 import { useMemo, useRef, useState } from "react";
 import { Trash2 } from "lucide-react";
 import { Field, Button, Panel, SectionTitle, Notice, Stack, Toggle, cx } from "../ui/kit";

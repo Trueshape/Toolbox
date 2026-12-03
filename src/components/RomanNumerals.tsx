@@ -1,3 +1,4 @@
+// Roman numerals tool: 1-3999 to Roman numerals and back (lib/roman.ts).
 import { useState } from "react";
 import { ALLOW } from "../lib/inputGuards";
 import { Field, TextInput, CopyButton, Notice, Stack } from "../ui/kit";

@@ -1,3 +1,4 @@
+// International dialing codes tool: searchable, sortable table of countries and calling codes.
 import { CopyButton, Notice, Stack, cx } from "../ui/kit";
 import { useUi } from "../ui/tokens";
 import { LookupTable } from "../ui/LookupTable";

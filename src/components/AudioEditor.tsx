@@ -1,3 +1,4 @@
+// Audio editor tool: trim or split, volume and fades, save as WAV/MP3/OGG/FLAC (lib/audioOps.ts, lib/audioEncoders.ts).
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Download, Music, Pause, Play, Trash2 } from "lucide-react";
 import { useUnsaved } from "../ui/unsaved";

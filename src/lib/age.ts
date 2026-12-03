@@ -1,3 +1,4 @@
+// Pure age math: years, months and days between two dates, and totals.
 const WEEKDAYS = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
 const DAY_MS = 86_400_000;
 

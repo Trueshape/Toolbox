@@ -1,3 +1,4 @@
+// Discord tool: dynamic Unix timestamps and chat formatting (lib/discord.ts).
 import { useMemo, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { DatePicker, Field, TextInput, TextArea, Chips, Panel, SectionTitle, Notice, Stack, Row, CopyButton, cx } from "../ui/kit";

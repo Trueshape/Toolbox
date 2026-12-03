@@ -1,3 +1,4 @@
+// Shared UI kit for the tools: fields, buttons, selects, sliders, panels, notices, language menu and flags.
 import { useState, useCallback, useRef, useEffect, useId, createContext, useContext, Children, isValidElement } from "react";
 import type { ReactNode, InputHTMLAttributes, TextareaHTMLAttributes, ButtonHTMLAttributes, KeyboardEvent as ReactKeyboardEvent } from "react";
 import { createPortal } from "react-dom";

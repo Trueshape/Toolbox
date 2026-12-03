@@ -1,3 +1,4 @@
+// Landing page classes for the three styles, category labels and tool window sizes.
 export const CATEGORY_LABELS: Record<string, string> = {
   all: "Tutti i Tool",
   calcolo: "Calcolo",

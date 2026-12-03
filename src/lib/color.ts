@@ -1,3 +1,4 @@
+// Pure color helpers: HEX/RGB/HSL conversions and harmonies.
 export type Rgb = [number, number, number];
 
 export const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));

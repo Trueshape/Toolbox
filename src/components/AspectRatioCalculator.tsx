@@ -1,3 +1,4 @@
+// Aspect ratio tool: ratios, resolution scaling and a screen preview.
 import { useState } from "react";
 import { Lock, LockOpen, Maximize } from "lucide-react";
 import { Notice, Field, TextInput, Chips, Panel, SectionTitle, Stack, cx } from "../ui/kit";

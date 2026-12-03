@@ -1,3 +1,4 @@
+// Shared PDF base: loading, page previews (pdf.js), zoom, sample page, fonts, editing and saving (pdf-lib).
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { ChangeEvent, DragEvent, ReactNode } from "react";
 import { ChevronLeft, ChevronRight, FileText, Trash2 } from "lucide-react";

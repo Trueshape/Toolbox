@@ -1,3 +1,4 @@
+// Pure text tools: find and replace, duplicate line removal, shuffle.
 export interface FindOptions {
   caseSensitive: boolean;
   wholeWord: boolean;

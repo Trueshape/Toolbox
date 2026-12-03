@@ -1,3 +1,4 @@
+// World clock tool: eight time zone cards (saved in the browser) and a time converter (lib/timeZones.ts).
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeftRight, Globe, Moon, Sun } from "lucide-react";
 import { DatePicker, Field, IconButton, Notice, Panel, Select, Slider, Button, Stack, TextInput, cx } from "../ui/kit";

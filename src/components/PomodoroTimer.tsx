@@ -1,3 +1,4 @@
+// Pomodoro timer and stopwatch pages; their state lives in lib/timers.ts so they keep running with the window closed.
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { ListPlus, Pause, Play, RotateCcw } from "lucide-react";
 import { Notice, Chips, Button, IconButton, Stack, cx } from "../ui/kit";

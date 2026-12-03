@@ -1,3 +1,4 @@
+// SVG pattern tool: repeating patterns with colors and rotation, saved as SVG or PNG (lib/pattern.ts).
 import { useMemo, useState } from "react";
 import { Download, Shuffle } from "lucide-react";
 import { Field, TextInput, Chips, Slider, Toggle, Button, Panel, SectionTitle, Notice, Stack, CopyButton, cx } from "../ui/kit";

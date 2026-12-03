@@ -1,3 +1,4 @@
+// Data size tab of the unit converter: bits and bytes up to PB, in steps of 1000 or 1024 (lib/dataSize.ts).
 import { useState } from "react";
 import { ArrowLeftRight } from "lucide-react";
 import { useUi } from "../ui/tokens";

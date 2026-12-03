@@ -1,3 +1,4 @@
+// Radar chart as a standalone SVG string, labels escaped.
 export interface RadarSeries {
   name: string;
   color: string;

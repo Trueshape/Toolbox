@@ -1,3 +1,4 @@
+// Markdown preview tool: live rendering and HTML copy (lib/markdown.ts, safe links only).
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { Eye, FileText, PenLine, Trash2 } from "lucide-react";

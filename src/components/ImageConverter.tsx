@@ -1,3 +1,4 @@
+// Image converter: JPG, PNG, WEBP, GIF, AVIF, BMP, TIFF, ICO and HEIC input, optional resize (lib/imageSize.ts).
 import { useEffect, useState } from "react";
 import { Download, Trash2 } from "lucide-react";
 import { Field, TextInput, Toggle, Chips, Slider, Button, IconButton, Panel, SectionTitle, Notice, Stack, Row, cx } from "../ui/kit";

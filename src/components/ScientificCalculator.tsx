@@ -1,3 +1,4 @@
+// Scientific calculator tool: trig, logs and memory (lib/calcEngine.ts, lib/calcState.ts).
 import { useEffect, useMemo, useReducer, useState } from "react";
 import type { CSSProperties } from "react";
 import { HelpCircle } from "lucide-react";

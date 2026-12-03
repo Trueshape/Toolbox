@@ -1,3 +1,4 @@
+// Values remembered in the browser per tool field (usePersisted), and the reset that forgets them.
 import { useEffect, useState } from "react";
 
 const PREFIX = "tool:";

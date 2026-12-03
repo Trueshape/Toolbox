@@ -1,3 +1,4 @@
+// Unit tables per quantity and the convert function.
 export interface Unit {
   name: string;
   symbol: string;

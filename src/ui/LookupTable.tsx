@@ -1,3 +1,4 @@
+// Searchable table with sortable sticky headers, used by the dialing codes and provinces tools.
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { TextInput, cx } from "./kit";
