@@ -10,6 +10,7 @@ import { Button, IconButton, Notice, Row, Stack, cx } from "./kit";
 import { useUi } from "./tokens";
 import { useUnsaved } from "./unsaved";
 import { download, formatBytes, toBlob } from "../lib/imageOps";
+import { jpegOrientation } from "../lib/exif";
 import { hexToRgb } from "../lib/color";
 import { clampView, zoomAt } from "../lib/pdfPages";
 import type { View } from "../lib/pdfPages";
@@ -335,14 +336,20 @@ export async function readImage(file: File): Promise<PickedImage> {
     throw new Error("Impossibile leggere l'immagine (formato non supportato da questo browser).");
   }
   const base = { url, width: img.naturalWidth, height: img.naturalHeight, name: baseName(file.name) };
-  if (file.type === "image/png" || file.type === "image/jpeg") return { ...base, bytes: new Uint8Array(await file.arrayBuffer()), kind: file.type === "image/png" ? "png" : "jpg" };
+  if (file.type === "image/png" || file.type === "image/jpeg") {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    if (file.type === "image/png") return { ...base, bytes, kind: "png" };
+    // pdf-lib ignores the EXIF orientation: a turned photo is redrawn upright, below
+    if (jpegOrientation(bytes) === 1) return { ...base, bytes, kind: "jpg" };
+  }
+  const kind = file.type === "image/jpeg" ? "jpg" : "png";
   const canvas = document.createElement("canvas");
   canvas.width = img.naturalWidth;
   canvas.height = img.naturalHeight;
   canvas.getContext("2d")?.drawImage(img, 0, 0);
-  const blob = await toBlob(canvas, "image/png");
+  const blob = await toBlob(canvas, kind === "jpg" ? "image/jpeg" : "image/png", 0.92);
   if (!blob) throw new Error("Impossibile convertire l'immagine.");
-  return { ...base, bytes: new Uint8Array(await blob.arrayBuffer()), kind: "png" };
+  return { ...base, bytes: new Uint8Array(await blob.arrayBuffer()), kind };
 }
 
 export const embedImage = (doc: PDFDocument, image: PickedImage) => (image.kind === "png" ? doc.embedPng(image.bytes) : doc.embedJpg(image.bytes));
