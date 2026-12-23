@@ -8,6 +8,8 @@ import { useUi } from "../ui/tokens";
 import { EDITOR_GRID, EDITOR_STAGE, FONTS, FONT_OPTIONS, PageStage, PdfFileBar, ResultPreview, SAMPLE_SIZE, SampleSheet, SampleStage, SinglePdf, drawError, editPdf, embedImage, pdfColor, pdfPoint, readImage, savePdf, startDrag, usePageSize, usePdf, useSaver } from "../ui/PdfKit";
 import type { FontKey, PdfFile, PickedImage } from "../ui/PdfKit";
 import { markAnchors, parsePageList } from "../lib/pdfPages";
+import { EMPTY, readPdfProps } from "../lib/pdfProps";
+import type { Props } from "../lib/pdfProps";
 import { ALLOW } from "../lib/inputGuards";
 
 const STAGE = EDITOR_STAGE;
@@ -218,18 +220,6 @@ export function PdfWatermark() {
 
 /* ---------------- Proprietà ---------------- */
 
-interface Props {
-  title: string;
-  author: string;
-  subject: string;
-  keywords: string;
-  creator: string;
-  producer: string;
-  created: string;
-  modified: string;
-}
-const EMPTY: Props = { title: "", author: "", subject: "", keywords: "", creator: "", producer: "", created: "", modified: "" };
-const isoDay = (d?: Date) => (d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` : "");
 /** Keeps the hour of the original date when only the day changes. */
 const withDay = (day: string, original?: Date) => {
   const [y, m, d] = day.split("-").map(Number);
@@ -243,26 +233,20 @@ export function PdfProperties() {
   const [props, setProps] = useState<Props>(EMPTY);
   const [dates, setDates] = useState<{ created?: Date; modified?: Date }>({});
   const [touchToday, setTouchToday] = useState(true);
+  // saving before the file's own values are in the form would overwrite them with empty ones
+  const [loaded, setLoaded] = useState(false);
   const saver = useSaver();
   const pdf = state.pdf;
 
   useEffect(() => {
     setProps(EMPTY);
+    setLoaded(false);
     if (!pdf) return;
     editPdf(pdf.bytes, true).then((doc) => {
-      const created = doc.getCreationDate();
-      const modified = doc.getModificationDate();
-      setDates({ created, modified });
-      setProps({
-        title: doc.getTitle() ?? "",
-        author: doc.getAuthor() ?? "",
-        subject: doc.getSubject() ?? "",
-        keywords: doc.getKeywords() ?? "",
-        creator: doc.getCreator() ?? "",
-        producer: doc.getProducer() ?? "",
-        created: isoDay(created),
-        modified: isoDay(modified),
-      });
+      const read = readPdfProps(doc);
+      setDates(read.dates);
+      setProps(read.props);
+      setLoaded(true);
     }, (e) => saver.setError((e as Error).message));
   }, [pdf]);
 
@@ -318,7 +302,7 @@ export function PdfProperties() {
       {(pdf) => (
         <>
           <PdfFileBar pdf={pdf} onClear={state.clear}>
-            <Button icon={<Download />} variant="primary" disabled={saver.busy} onClick={() => void save(pdf)}>Salva</Button>
+            <Button icon={<Download />} variant="primary" disabled={saver.busy || !loaded} onClick={() => void save(pdf)}>Salva</Button>
           </PdfFileBar>
           {form}
         </>

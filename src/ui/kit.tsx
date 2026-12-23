@@ -1,5 +1,5 @@
 // Shared UI kit for the tools: fields, buttons, selects, sliders, panels, notices, language menu and flags.
-import { useState, useCallback, useRef, useEffect, useId, createContext, useContext, Children, isValidElement } from "react";
+import { useState, useCallback, useRef, useEffect, useId, createContext, useContext, Children, isValidElement, useLayoutEffect } from "react";
 import type { ReactNode, InputHTMLAttributes, TextareaHTMLAttributes, ButtonHTMLAttributes, KeyboardEvent as ReactKeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { Calendar, Check, ChevronDown, ChevronLeft, ChevronRight, Copy, Info, X } from "lucide-react";
@@ -670,25 +670,62 @@ export function DatePicker({ value, onChange, max }: { value: string; onChange: 
   // First year of the twelve-year block shown in year mode; null shows the month calendar.
   const [yearBase, setYearBase] = useState<number | null>(null);
   const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const popup = useRef<HTMLDivElement>(null);
   const today = toIso(new Date());
   const maxIso = max ?? "";
 
   useEffect(() => {
     if (!open) return;
-    const close = (e: MouseEvent) => { if (root.current && !root.current.contains(e.target as Node)) setOpen(false); };
+    const inside = (target: EventTarget | null) => !!root.current?.contains(target as Node) || !!popup.current?.contains(target as Node);
+    const close = (e: MouseEvent) => { if (!inside(e.target)) setOpen(false); };
+    const moved = (e: Event) => { if (!popup.current?.contains(e.target as Node)) setOpen(false); };
+    const resized = () => setOpen(false);
     // Escape closes only the calendar: the tool window must stay open.
     const esc = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       e.stopImmediatePropagation();
       setOpen(false);
+      trigger.current?.focus();
     };
     document.addEventListener("mousedown", close);
     document.addEventListener("keydown", esc, true);
+    window.addEventListener("scroll", moved, true);
+    window.addEventListener("resize", resized);
     return () => {
+      window.removeEventListener("scroll", moved, true);
+      window.removeEventListener("resize", resized);
       document.removeEventListener("mousedown", close);
       document.removeEventListener("keydown", esc, true);
     };
   }, [open]);
+
+  // The calendar floats above the page, so the tool window cannot cut it: under the field, or over it when there is no room.
+  useLayoutEffect(() => {
+    const field = trigger.current;
+    const box = popup.current;
+    if (!open || !field || !box) return;
+    const r = field.getBoundingClientRect();
+    const width = Math.min(r.width, 300);
+    box.style.width = `${width}px`;
+    const height = box.offsetHeight;
+    const below = r.bottom + 8;
+    const top = below + height <= window.innerHeight - 8 ? below : Math.max(8, r.top - height - 8);
+    box.style.top = `${top}px`;
+    box.style.left = `${Math.max(8, Math.min(r.left, window.innerWidth - width - 8))}px`;
+  }, [open, view, yearBase]);
+
+  /** The calendar sits outside the window in the page, so Tab is kept moving between the field and it. */
+  const tab = (e: ReactKeyboardEvent) => {
+    if (e.key !== "Tab") return;
+    e.stopPropagation();
+    const items = Array.from(popup.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)") ?? []);
+    const at = items.indexOf(document.activeElement as HTMLButtonElement);
+    if (e.shiftKey ? at > 0 : at < items.length - 1) return;
+    e.preventDefault();
+    setOpen(false);
+    trigger.current?.focus();
+  };
 
   const first = new Date(view.getFullYear(), view.getMonth(), 1);
   const offset = (first.getDay() + 6) % 7; // weeks start on Monday
@@ -699,12 +736,22 @@ export function DatePicker({ value, onChange, max }: { value: string; onChange: 
 
   return (
     <div ref={root} className="relative">
-      <button type="button" onClick={() => { setView(selected ?? new Date()); setYearBase(null); setOpen((o) => !o); }} className={cx(u.input, "flex items-center justify-between gap-2 text-left cursor-pointer")}>
+      <button
+        ref={trigger}
+        type="button"
+        onClick={() => { setView(selected ?? new Date()); setYearBase(null); setOpen((o) => !o); }}
+        onKeyDown={(e) => {
+          if (!open || e.key !== "Tab" || e.shiftKey) return;
+          e.preventDefault();
+          e.stopPropagation();
+          popup.current?.querySelector("button")?.focus();
+        }}
+        className={cx(u.input, "flex items-center justify-between gap-2 text-left cursor-pointer")}>
         <span className={selected ? "" : u.muted}>{shown}</span>
         <Calendar className={cx("h-4 w-4 shrink-0", u.accent)} />
       </button>
-      {open && (
-        <div className={cx("absolute left-0 right-0 z-50 mt-2 p-3 shadow-2xl", u.panel, "bg-zinc-950 rounded-2xl")} style={{ maxWidth: 300 }}>
+      {open && createPortal(
+        <div ref={popup} onKeyDown={tab} className={cx("fixed z-[70] p-3 shadow-2xl", u.panel, "bg-zinc-950 rounded-2xl", u.font)}>
           <div className="mb-2 flex items-center justify-between">
             <button
               type="button"
@@ -779,7 +826,8 @@ export function DatePicker({ value, onChange, max }: { value: string; onChange: 
           </div>
           </>
           )}
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );

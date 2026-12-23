@@ -87,50 +87,86 @@ function decodeLyrics(data: Uint8Array): string {
   return decodeId3Text(concat([Uint8Array.of(enc), rest.subarray(start)]));
 }
 
+interface Frame {
+  id: string;
+  flags: Uint8Array;
+  data: Uint8Array;
+}
+
+/** ID3v2.2 frame names that have a v2.3 equivalent. */
+const V22_IDS: Record<string, string> = { TT2: "TIT2", TP1: "TPE1", TP2: "TPE2", TAL: "TALB", TCO: "TCON", TYE: "TYER", TRK: "TRCK", TPA: "TPOS", TCM: "TCOM", ULT: "USLT", COM: "COMM", PIC: "APIC" };
+
+/** Unsynchronisation puts a zero after every 0xFF: take it out again. */
+const resync = (b: Uint8Array) => b.filter((v, i) => !(v === 0 && b[i - 1] === 0xff));
+
+/** A v2.2 picture names its format with 3 letters, a v2.3 one with a MIME type. */
+const toApic = (d: Uint8Array) => concat([d.subarray(0, 1), text.encode(ascii(d, 1, 3) === "PNG" ? "image/png" : "image/jpeg"), Uint8Array.of(0), d.subarray(4)]);
+
+/** The frames of the ID3v2 tag (v2.2 ones renamed to v2.3), its version and where the audio starts. */
+function parseId3(b: Uint8Array): { version: number; frames: Frame[]; audioAt: number } {
+  const frames: Frame[] = [];
+  if (ascii(b, 0, 3) !== "ID3") return { version: 3, frames, audioAt: 0 };
+  const version = b[3];
+  const flags = b[5];
+  const size = syncsafe(b, 6);
+  const audioAt = 10 + size + (version === 4 && flags & 0x10 ? 10 : 0);
+  let body = b.subarray(10, 10 + size);
+  if (version < 4 && flags & 0x80) body = resync(body);
+  let pos = version > 2 && flags & 0x40 ? (version === 4 ? syncsafe(body, 0) : be32(body, 0) + 4) : 0;
+  const head = version === 2 ? 6 : 10;
+  while (pos + head <= body.length && body[pos] !== 0) {
+    const name = ascii(body, pos, version === 2 ? 3 : 4);
+    const len = version === 2 ? (body[pos + 3] << 16) | (body[pos + 4] << 8) | body[pos + 5] : version === 4 ? syncsafe(body, pos + 4) : be32(body, pos + 4);
+    const data = body.subarray(pos + head, pos + head + len);
+    const id = version === 2 ? V22_IDS[name] : name;
+    if (id) frames.push({ id, flags: version === 2 ? Uint8Array.of(0, 0) : body.subarray(pos + 8, pos + 10), data: version === 2 && id === "APIC" ? toApic(data) : data });
+    pos += head + len;
+  }
+  return { version: version === 4 ? 4 : 3, frames, audioAt };
+}
+
+/** The frames behind each field the tool edits. */
+const MP3_KEYS: Array<[keyof Tags, string[]]> = [
+  ["title", ["TIT2"]],
+  ["artist", ["TPE1"]],
+  ["album", ["TALB"]],
+  ["genre", ["TCON"]],
+  ["year", ["TYER", "TDRC"]],
+  ["track", ["TRCK"]],
+  ["lyrics", ["USLT"]],
+];
+
 function readMp3(b: Uint8Array): Tags {
   const tags = { ...EMPTY_TAGS };
-  if (ascii(b, 0, 3) !== "ID3") return tags;
-  const version = b[3];
-  const end = Math.min(b.length, 10 + syncsafe(b, 6));
-  let pos = 10;
-  while (pos + 10 <= end && b[pos] !== 0) {
-    const id = ascii(b, pos, 4);
-    const size = version === 4 ? syncsafe(b, pos + 4) : be32(b, pos + 4);
-    const data = b.subarray(pos + 10, pos + 10 + size);
-    if (id === "TIT2") tags.title = decodeId3Text(data);
-    else if (id === "TPE1") tags.artist = decodeId3Text(data);
-    else if (id === "TALB") tags.album = decodeId3Text(data);
-    else if (id === "TCON") tags.genre = decodeId3Text(data);
-    else if (id === "TYER" || id === "TDRC") tags.year = decodeId3Text(data).slice(0, 4);
-    else if (id === "TRCK") tags.track = decodeId3Text(data);
-    else if (id === "USLT") tags.lyrics = decodeLyrics(data);
-    pos += 10 + size;
+  for (const { id, data } of parseId3(b).frames) {
+    const key = MP3_KEYS.find(([, ids]) => ids.includes(id))?.[0];
+    if (!key) continue;
+    if (key === "lyrics") tags.lyrics = decodeLyrics(data);
+    else tags[key] = key === "year" ? decodeId3Text(data).slice(0, 4) : decodeId3Text(data);
   }
   return tags;
 }
 
 function writeMp3(b: Uint8Array, tags: Tags): Uint8Array {
-  const audioAt = ascii(b, 0, 3) === "ID3" ? 10 + syncsafe(b, 6) : 0;
+  const { version, frames, audioAt } = parseId3(b);
   const audio = b.subarray(audioAt);
-  const frames: Uint8Array[] = [];
-  const add = (id: string, value: string) => {
-    if (!value) return;
-    const body = concat([Uint8Array.of(1, 0xff, 0xfe), Uint8Array.from(encodeUtf16Le(value))]);
-    frames.push(concat([Uint8Array.from(text.encode(id)), Uint8Array.from(bytes32be(body.length)), Uint8Array.of(0, 0), body]));
-  };
-  add("TIT2", tags.title);
-  add("TPE1", tags.artist);
-  add("TALB", tags.album);
-  add("TCON", tags.genre);
-  add("TYER", tags.year);
-  add("TRCK", tags.track);
-  if (tags.lyrics) {
-    const body = concat([Uint8Array.of(1), Uint8Array.from(text.encode("eng")), Uint8Array.of(0xff, 0xfe, 0, 0), Uint8Array.from(encodeUtf16Le(tags.lyrics))]);
-    frames.push(concat([Uint8Array.from(text.encode("USLT")), Uint8Array.from(bytes32be(body.length)), Uint8Array.of(0, 0), body]));
+  const before = readMp3(b);
+  // only the frames of a changed field are rewritten: cover art, comments and the rest stay as they are
+  const changed = MP3_KEYS.filter(([key]) => tags[key] !== before[key]);
+  const out = frames.filter((f) => !changed.some(([, ids]) => ids.includes(f.id)));
+  for (const [key, ids] of changed) {
+    const value = tags[key];
+    if (!value) continue;
+    const data =
+      key === "lyrics"
+        ? concat([Uint8Array.of(1), text.encode("eng"), Uint8Array.of(0xff, 0xfe, 0, 0), Uint8Array.from(encodeUtf16Le(value))])
+        : concat([Uint8Array.of(1, 0xff, 0xfe), Uint8Array.from(encodeUtf16Le(value))]);
+    out.push({ id: key === "year" && version === 4 ? "TDRC" : ids[0], flags: Uint8Array.of(0, 0), data });
   }
-  const framesAll = concat(frames);
+  const size = version === 4 ? toSyncsafe : bytes32be;
+  const framesAll = concat(out.map((f) => concat([text.encode(f.id), Uint8Array.from(size(f.data.length)), f.flags, f.data])));
   if (framesAll.length === 0) return audio.slice();
-  const header = Uint8Array.of(0x49, 0x44, 0x33, 3, 0, 0, ...toSyncsafe(framesAll.length));
+  const header = Uint8Array.of(0x49, 0x44, 0x33, version, 0, 0, ...toSyncsafe(framesAll.length));
   return concat([header, framesAll, audio]);
 }
 
@@ -161,46 +197,61 @@ function flacBlocks(b: Uint8Array): { blocks: Block[]; audioAt: number } {
   return { blocks, audioAt: pos };
 }
 
+/** The comment names behind each field the tool edits. */
+const FLAC_KEYS: Array<[keyof Tags, string[]]> = [
+  ["title", ["TITLE"]],
+  ["artist", ["ARTIST"]],
+  ["album", ["ALBUM"]],
+  ["genre", ["GENRE"]],
+  ["year", ["DATE", "YEAR"]],
+  ["track", ["TRACKNUMBER"]],
+  ["lyrics", ["LYRICS"]],
+];
+
+/** Vendor string and "NAME=value" entries of the comment block, as raw bytes. */
+function flacComments(d: Uint8Array): { vendor: Uint8Array; entries: Uint8Array[] } {
+  let p = 4 + le32(d, 0);
+  const vendor = d.subarray(4, p);
+  const count = le32(d, p);
+  p += 4;
+  const entries: Uint8Array[] = [];
+  for (let i = 0; i < count && p + 4 <= d.length; i++) {
+    const len = le32(d, p);
+    entries.push(d.subarray(p + 4, p + 4 + len));
+    p += 4 + len;
+  }
+  return { vendor, entries };
+}
+
+const commentKey = (entry: string) => entry.slice(0, Math.max(0, entry.indexOf("="))).toUpperCase();
+
 function readFlac(b: Uint8Array): Tags {
   const tags = { ...EMPTY_TAGS };
   const block = flacBlocks(b).blocks.find((x) => x.type === 4);
   if (!block) return tags;
-  const d = block.data;
-  let p = 4 + le32(d, 0);
-  const count = le32(d, p);
-  p += 4;
-  for (let i = 0; i < count && p + 4 <= d.length; i++) {
-    const len = le32(d, p);
-    const entry = new TextDecoder("utf-8").decode(d.subarray(p + 4, p + 4 + len));
-    p += 4 + len;
-    const eq = entry.indexOf("=");
-    if (eq < 0) continue;
-    const key = entry.slice(0, eq).toUpperCase();
-    const value = entry.slice(eq + 1).trim();
-    if (key === "TITLE") tags.title = value;
-    else if (key === "ARTIST") tags.artist = value;
-    else if (key === "ALBUM") tags.album = value;
-    else if (key === "GENRE") tags.genre = value;
-    else if (key === "DATE" || key === "YEAR") tags.year = value.slice(0, 4);
-    else if (key === "TRACKNUMBER") tags.track = value;
-    else if (key === "LYRICS") tags.lyrics = value;
+  for (const raw of flacComments(block.data).entries) {
+    const entry = new TextDecoder("utf-8").decode(raw);
+    const name = commentKey(entry);
+    const key = FLAC_KEYS.find(([, names]) => names.includes(name))?.[0];
+    if (!key) continue;
+    const value = entry.slice(entry.indexOf("=") + 1).trim();
+    tags[key] = key === "year" ? value.slice(0, 4) : value;
   }
   return tags;
 }
 
 function writeFlac(b: Uint8Array, tags: Tags): Uint8Array {
   const { blocks, audioAt } = flacBlocks(b);
-  const entries: string[] = [];
-  const add = (key: string, value: string) => value && entries.push(`${key}=${value}`);
-  add("TITLE", tags.title);
-  add("ARTIST", tags.artist);
-  add("ALBUM", tags.album);
-  add("GENRE", tags.genre);
-  add("DATE", tags.year);
-  add("TRACKNUMBER", tags.track);
-  add("LYRICS", tags.lyrics);
-  const vendor = text.encode("Toolbox");
-  const comments = entries.map((e) => text.encode(e));
+  const old = blocks.find((x) => x.type === 4);
+  const { vendor, entries } = old ? flacComments(old.data) : { vendor: text.encode("Toolbox"), entries: [] as Uint8Array[] };
+  const before = readFlac(b);
+  // comments of unchanged or unknown names are carried over byte for byte
+  const changed = FLAC_KEYS.filter(([key]) => tags[key] !== before[key]);
+  const comments = entries.filter((raw) => {
+    const name = commentKey(new TextDecoder("utf-8").decode(raw));
+    return !changed.some(([, names]) => names.includes(name));
+  });
+  for (const [key, names] of changed) if (tags[key]) comments.push(text.encode(`${names[0]}=${tags[key]}`));
   const data = concat([
     Uint8Array.from(bytes32le(vendor.length)),
     vendor,
@@ -255,7 +306,10 @@ function readWav(b: Uint8Array): Tags {
 }
 
 function writeWav(b: Uint8Array, tags: Tags): Uint8Array {
-  // keep every chunk except an old INFO list, then add the new one at the end
+  // keep every chunk except an old INFO list, then add the new one at the end; its unchanged entries are carried over
+  const before = readWav(b);
+  const changed = WAV_KEYS.filter(([key]) => tags[key] !== before[key]);
+  const subs: Uint8Array[] = [];
   const parts: Uint8Array[] = [];
   let pos = 12;
   while (pos + 8 <= b.length) {
@@ -264,10 +318,16 @@ function writeWav(b: Uint8Array, tags: Tags): Uint8Array {
     const end = Math.min(b.length, pos + 8 + size + (size & 1));
     const isInfo = id === "LIST" && ascii(b, pos + 8, 4) === "INFO";
     if (!isInfo) parts.push(b.subarray(pos, end));
+    else
+      for (let p = pos + 12; p + 8 <= end; ) {
+        const len = le32(b, p + 4);
+        const next = p + 8 + len + (len & 1);
+        if (!changed.some(([, id]) => id === ascii(b, p, 4))) subs.push(b.subarray(p, Math.min(next, end)));
+        p = next;
+      }
     pos = end;
   }
-  const subs: Uint8Array[] = [];
-  for (const [key, id] of WAV_KEYS) {
+  for (const [key, id] of changed) {
     const value = tags[key];
     if (!value) continue;
     const bytes = concat([text.encode(value), Uint8Array.of(0)]);

@@ -4,22 +4,7 @@ import { ShieldAlert, ShieldCheck } from "lucide-react";
 import { Field, TextInput, Chips, Panel, Row, SectionTitle, CopyButton, Notice, Stack, cx } from "../ui/kit";
 import { useUi } from "../ui/tokens";
 import { ALLOW } from "../lib/inputGuards";
-
-/** Total IBAN length per country (ISO 13616 registry). */
-const COUNTRIES: Record<string, { name: string; length: number }> = {
-  AD: { name: "Andorra", length: 24 }, AT: { name: "Austria", length: 20 }, BE: { name: "Belgio", length: 16 }, BG: { name: "Bulgaria", length: 22 },
-  CH: { name: "Svizzera", length: 21 }, CY: { name: "Cipro", length: 28 }, CZ: { name: "Cechia", length: 24 },
-  DE: { name: "Germania", length: 22 }, DK: { name: "Danimarca", length: 18 }, EE: { name: "Estonia", length: 20 },
-  ES: { name: "Spagna", length: 24 }, FI: { name: "Finlandia", length: 18 }, FR: { name: "Francia", length: 27 },
-  GB: { name: "Regno Unito", length: 22 }, GI: { name: "Gibilterra", length: 23 }, GR: { name: "Grecia", length: 27 }, HR: { name: "Croazia", length: 21 },
-  HU: { name: "Ungheria", length: 28 }, IE: { name: "Irlanda", length: 22 }, IS: { name: "Islanda", length: 26 },
-  IT: { name: "Italia", length: 27 }, LI: { name: "Liechtenstein", length: 21 }, LT: { name: "Lituania", length: 20 },
-  LU: { name: "Lussemburgo", length: 20 }, LV: { name: "Lettonia", length: 21 }, MC: { name: "Monaco", length: 27 },
-  MT: { name: "Malta", length: 31 }, NL: { name: "Paesi Bassi", length: 18 }, NO: { name: "Norvegia", length: 15 },
-  PL: { name: "Polonia", length: 28 }, PT: { name: "Portogallo", length: 25 }, RO: { name: "Romania", length: 24 },
-  SE: { name: "Svezia", length: 24 }, SI: { name: "Slovenia", length: 19 }, SK: { name: "Slovacchia", length: 24 },
-  SM: { name: "San Marino", length: 27 }, VA: { name: "Città del Vaticano", length: 22 },
-};
+import { COUNTRIES, checkIban } from "../lib/iban";
 
 /** A few well-known Italian ABI codes (indicative only). */
 const ABI: Record<string, string> = {
@@ -37,17 +22,6 @@ const SAMPLES = [
   { label: "Spagna", iban: "ES9121000418450200051332" },
 ];
 
-/** ISO 7064 MOD-97-10, computed digit by digit so it works for any length. */
-function mod97(iban: string): number {
-  const rearranged = iban.slice(4) + iban.slice(0, 4);
-  let remainder = 0;
-  for (const ch of rearranged) {
-    const digits = /[A-Z]/.test(ch) ? String(ch.charCodeAt(0) - 55) : ch;
-    for (const d of digits) remainder = (remainder * 10 + Number(d)) % 97;
-  }
-  return remainder;
-}
-
 export default function IbanValidator() {
   const u = useUi();
   const [raw, setRaw] = useState("");
@@ -55,15 +29,7 @@ export default function IbanValidator() {
   const iban = raw.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
   const formatted = iban.replace(/(.{4})/g, "$1 ").trim();
 
-  const result = useMemo(() => {
-    if (!iban) return null;
-    const country = COUNTRIES[iban.slice(0, 2)];
-    if (!/^[A-Z]{2}\d{2}[A-Z0-9]+$/.test(iban)) return { valid: false, reason: "Formato non valido: servono 2 lettere, 2 cifre di controllo e il codice del conto." };
-    if (!country) return { valid: false, reason: "Codice paese non riconosciuto." };
-    if (iban.length !== country.length) return { valid: false, reason: `Lunghezza errata per ${country.name}: attesi ${country.length} caratteri, inseriti ${iban.length}.` };
-    if (mod97(iban) !== 1) return { valid: false, reason: "Le cifre di controllo (MOD-97) non corrispondono." };
-    return { valid: true, reason: `Cifre di controllo corrette (${iban.length} caratteri).` };
-  }, [iban]);
+  const result = useMemo(() => (iban ? checkIban(iban) : null), [iban]);
 
   const isItalian = iban.startsWith("IT") && iban.length === 27;
   const abi = isItalian ? iban.slice(5, 10) : "";

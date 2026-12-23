@@ -64,3 +64,63 @@ test("MP3: a very long Latin-1 text frame is read without a stack overflow", () 
   const mp3 = Uint8Array.from([...Array.from("ID3", (c) => c.charCodeAt(0)), 3, 0, 0, ...syncsafe, ...frame, ...audio]);
   assert.equal(readTags(mp3, "mp3").title, text);
 });
+
+const chars = (s: string) => Array.from(s, (c) => c.charCodeAt(0));
+const be = (n: number, size: number) => Array.from({ length: size }, (_, i) => (n >>> (8 * (size - 1 - i))) & 255);
+const sync = (n: number) => [(n >> 21) & 127, (n >> 14) & 127, (n >> 7) & 127, n & 127];
+const id3 = (version: number, flags: number, body: number[]) => Uint8Array.from([...chars("ID3"), version, 0, flags, ...sync(body.length), ...body, ...audio]);
+const frame = (id: string, body: number[], version = 3) => [...chars(id), ...(version === 4 ? sync(body.length) : be(body.length, 4)), 0, 0, ...body];
+const latin = (s: string) => [0, ...chars(s)];
+const has = (b: Uint8Array, part: number[]) => Buffer.from(b).includes(Buffer.from(part));
+
+test("MP3: cover art and other frames survive a save, in ID3v2.3 and v2.4", () => {
+  for (const version of [3, 4]) {
+    const cover = frame("APIC", [0, ...chars("image/png"), 0, 3, 0, 0xff, 0x00, 0xe0, 7, 7], version);
+    const other = frame("TPE2", latin("Band"), version);
+    const out = writeTags(id3(version, 0, [...frame("TIT2", latin("Old"), version), ...cover, ...other, 0, 0, 0, 0]), "mp3", sample);
+    assert.equal(out[3], version);
+    assert.ok(has(out, cover), `cover kept (v2.${version})`);
+    assert.ok(has(out, other), `album artist kept (v2.${version})`);
+    assert.ok(!has(out, chars("Old")));
+    assert.deepEqual(readTags(out, "mp3"), sample);
+    assert.deepEqual(out.slice(out.length - audio.length), audio);
+  }
+});
+
+test("MP3: an ID3v2.2 tag is read and its cover survives as APIC", () => {
+  const old = (id: string, body: number[]) => [...chars(id), ...be(body.length, 3), ...body];
+  const file = id3(2, 0, [...old("TT2", latin("Old title")), ...old("PIC", [0, ...chars("PNG"), 3, 0, 9, 8, 7]), ...old("TP2", latin("Band"))]);
+  assert.equal(readTags(file, "mp3").title, "Old title");
+  const out = writeTags(file, "mp3", { ...EMPTY_TAGS, title: "New" });
+  assert.equal(out[3], 3);
+  assert.ok(has(out, frame("APIC", [0, ...chars("image/png"), 0, 3, 0, 9, 8, 7])));
+  assert.ok(has(out, frame("TPE2", latin("Band"))));
+});
+
+test("MP3: an extended header and tag-wide unsynchronisation are undone before reading", () => {
+  const cover = frame("APIC", [1, 0xff, 0xe0, 2]);
+  const plain = [...be(6, 4), 0, 0, 0, 0, 0, 0, ...frame("TIT2", latin("T")), ...cover];
+  const unsynced = plain.flatMap((v, i) => (v === 0xff && (plain[i + 1] === 0 || plain[i + 1] >= 0xe0) ? [v, 0] : [v]));
+  const file = id3(3, 0xc0, unsynced);
+  assert.equal(readTags(file, "mp3").title, "T");
+  assert.ok(has(writeTags(file, "mp3", sample), cover));
+});
+
+test("FLAC: comments the tool does not edit survive a save", () => {
+  const comment = (s: string) => [s.length, 0, 0, 0, ...chars(s)];
+  const block = [...comment("vendor"), 3, 0, 0, 0, ...comment("TITLE=Old"), ...comment("ALBUMARTIST=Band"), ...comment("COMMENT=hello")];
+  const flac = Uint8Array.from([...chars("fLaC"), 0, 0, 0, 34, ...new Array(34).fill(0), 0x84, 0, 0, block.length, ...block, 0xff, 0xf8]);
+  const out = writeTags(flac, "flac", sample);
+  assert.ok(has(out, comment("ALBUMARTIST=Band")));
+  assert.ok(has(out, comment("COMMENT=hello")));
+  assert.deepEqual(readTags(out, "flac"), sample);
+});
+
+test("WAV: INFO entries the tool does not edit survive a save", () => {
+  const sub = (id: string, value: string) => [...chars(id), value.length + 1, 0, 0, 0, ...chars(value), 0, ...((value.length + 1) & 1 ? [0] : [])];
+  const info = [...chars("INFO"), ...sub("INAM", "Old"), ...sub("ICMT", "hello")];
+  const body = [...chars("WAVE"), ...chars("LIST"), info.length, 0, 0, 0, ...info];
+  const out = writeTags(Uint8Array.from([...chars("RIFF"), body.length, 0, 0, 0, ...body]), "wav", sample);
+  assert.ok(has(out, sub("ICMT", "hello")));
+  assert.equal(readTags(out, "wav").title, sample.title);
+});

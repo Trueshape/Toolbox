@@ -151,7 +151,7 @@ export default function Landing({
   return (
     <>
       {/* Header Section */}
-      <header className={`min-h-20 py-3 ${tc.headerBg} relative flex flex-wrap md:flex-nowrap items-center justify-between gap-x-4 gap-y-3 px-6 sm:px-8 shrink-0 z-30`}>
+      <header className={`min-h-20 py-3 ${tc.headerBg} relative flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-6 sm:px-8 shrink-0 z-30`}>
         <div className="flex flex-none items-baseline gap-4 whitespace-nowrap">
           <h1 className={tc.headerTitle}>
             {activeTheme === "immersive" ? "TOOLBOX" : "Toolbox"}
@@ -161,7 +161,7 @@ export default function Landing({
           </span>
         </div>
 
-        <nav className="flex min-w-0 justify-center-safe gap-4 text-[10px] xl:absolute xl:left-1/2 xl:top-1/2 xl:-translate-x-1/2 xl:-translate-y-1/2 xl:w-max font-medium tracking-[0.2em] uppercase overflow-x-auto max-w-full pb-1 sm:pb-0 no-scrollbar">
+        <nav className="order-last basis-full xl:order-none xl:basis-auto flex min-w-0 justify-center-safe gap-4 text-[10px] xl:absolute xl:left-1/2 xl:top-1/2 xl:-translate-x-1/2 xl:-translate-y-1/2 xl:w-max font-medium tracking-[0.2em] uppercase overflow-x-auto max-w-full pb-1 sm:pb-0 no-scrollbar">
           {Object.keys(CATEGORY_LABELS).map((catKey) => (
             <button
               key={catKey}
@@ -175,7 +175,7 @@ export default function Landing({
             </button>
           ))}
         </nav>
-        <div className="flex justify-end items-center gap-3 shrink-0 md:ml-auto">
+        <div className="flex justify-end items-center gap-3 shrink-0 ml-auto">
           <LangMenu
             value={lang}
             onChange={(v) => setLang(v)}
@@ -401,22 +401,20 @@ export default function Landing({
                       y: -2
                     }}
                   >
-                    <div className="flex justify-between items-start select-none relative z-20 gap-3">
-                      <div className="flex flex-col gap-1">
+                    {/* title and count on their own lines: side by side they do not fit the narrow cards of the 8-column grid */}
+                    <div className="flex flex-col gap-1 select-none relative z-20">
+                      <div className="flex justify-between items-center gap-2">
                         <span className={tc.cardIndex}>
                           {formattedIndex} / {t("category")}
                         </span>
-                        <h2 className={tc.cardTitle}>
-                          {category.name}
-                        </h2>
+                        <Icon className={`w-4 h-4 shrink-0 ${tc.iconAccent} group-hover:text-zinc-200 transition-colors`} />
                       </div>
-
-                      <div className="flex items-center gap-2 mt-0.5 shrink-0">
-                        <span className="text-[10px] font-mono text-zinc-500 opacity-80 group-hover:opacity-100 transition-opacity">
-                          {category.count} {(category.count === 1 ? t("tool_one") : t("tool_many")).toLowerCase()}
-                        </span>
-                        <Icon className={`w-4 h-4 ${tc.iconAccent} group-hover:text-zinc-200 transition-colors`} />
-                      </div>
+                      <h2 className={tc.cardTitle}>
+                        {category.name}
+                      </h2>
+                      <span className="text-[10px] font-mono text-zinc-500 opacity-80 group-hover:opacity-100 transition-opacity">
+                        {category.count} {(category.count === 1 ? t("tool_one") : t("tool_many")).toLowerCase()}
+                      </span>
                     </div>
 
                     <div className="mt-4 space-y-1.5 z-20">
