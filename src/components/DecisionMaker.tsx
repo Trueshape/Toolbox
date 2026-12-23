@@ -99,7 +99,7 @@ export default function DecisionMaker() {
   const addOption = (e: FormEvent) => {
     e.preventDefault();
     const value = draft.trim();
-    if (value && !options.includes(value)) {
+    if (!ticking && !spinning && value && !options.includes(value)) {
       setOptions([...options, value]);
       setDraft("");
     }
@@ -141,7 +141,7 @@ export default function DecisionMaker() {
         <Button type="submit" variant="primary" className="!h-11 !w-11 !p-0 shrink-0" aria-label="Aggiungi opzione"><Plus className="w-4 h-4" /></Button>
       </form>
 
-      <div className="flex flex-wrap gap-2 max-h-36 overflow-y-auto">
+      <div className="flex flex-wrap gap-2 max-h-36 overflow-y-auto" inert={ticking || spinning}>
         {options.map((opt) => (
           <Tag key={opt} label={opt} onRemove={() => { setOptions(options.filter((o) => o !== opt)); setPicked(null); setWheelResult(null); }} />
         ))}

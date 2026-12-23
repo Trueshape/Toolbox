@@ -22,8 +22,10 @@ export function computeAge(birth: Date, today: Date) {
 
   const totalDays = Math.round((utcDay(today) - utcDay(birth)) / DAY_MS);
 
-  let next = new Date(today.getFullYear(), birth.getMonth(), birth.getDate());
-  if (utcDay(next) < utcDay(today)) next = new Date(today.getFullYear() + 1, birth.getMonth(), birth.getDate());
+  // same rule as the months above, so someone born on 29 February has the birthday on the 28th in common years
+  const thisYear = (today.getFullYear() - birth.getFullYear()) * 12;
+  let next = addMonths(birth, thisYear);
+  if (utcDay(next) < utcDay(today)) next = addMonths(birth, thisYear + 12);
   const daysToBirthday = Math.round((utcDay(next) - utcDay(today)) / DAY_MS);
 
   return {

@@ -615,6 +615,8 @@ export function PdfForms() {
   const [mode, setMode] = useState<"fill" | "add">("fill");
   const [fields, setFields] = useState<FieldInfo[]>(SAMPLE_FIELDS);
   const [values, setValues] = useState<Record<string, string | boolean>>(SAMPLE_VALUES);
+  // the values found in the file: an untouched choice is not rewritten, so a multiple selection survives
+  const [initial, setInitial] = useState<Record<string, string | boolean>>({});
   const [flatten, setFlatten] = useState(false);
   const [added, setAdded] = useState<NewField[]>([]);
   const [kind, setKind] = useState<"text" | "check">("text");
@@ -657,6 +659,7 @@ export function PdfForms() {
       }
       setFields(info);
       setValues(start);
+      setInitial(start);
     }, (e) => saver.setError((e as Error).message));
   }, [pdf]);
 
@@ -688,7 +691,9 @@ export function PdfForms() {
         if (f instanceof PDFTextField) f.setText(String(value ?? ""));
         else if (f instanceof PDFCheckBox) (value ? f.check() : f.uncheck());
         else if (f instanceof PDFRadioGroup || f instanceof PDFDropdown || f instanceof PDFOptionList) {
+          if (value === initial[info.name]) continue;
           if (value) f.select(String(value));
+          else f.clear();
         }
       }
       for (const n of added) {

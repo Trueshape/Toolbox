@@ -133,12 +133,12 @@ export default function CryptoAndNasdaqTracker() {
         <div className="space-y-4">
           <p className={cx("text-xs", source === "error" ? "text-amber-400" : u.muted)}>{statusText}</p>
           {currency === "eur" && !eurRateLive && <Notice tone="warn">Cambio euro non disponibile: i prezzi in € usano un cambio fisso di riferimento (0,92), non quello di oggi.</Notice>}
-          {source === "error" && <Notice tone="warn">L'API pubblica di CoinGecko ha un limite di richieste: riprova tra qualche minuto.</Notice>}
+          {source === "error" && <Notice tone="warn">Impossibile ricevere i dati da CoinGecko (rete assente o troppe richieste): riprova tra qualche minuto.</Notice>}
 
           <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-3 items-center">
             <div className="relative">
               <Search className={cx("w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none", u.muted)} />
-              <TextInput value={query} maxLength={60} onChange={(e) => setQuery(e.target.value)} placeholder="Cerca per nome o simbolo (es. Bitcoin, ETH)" className="pl-9" />
+              <TextInput aria-label="Cerca per nome o simbolo" value={query} maxLength={60} onChange={(e) => setQuery(e.target.value)} placeholder="Cerca per nome o simbolo (es. Bitcoin, ETH)" className="pl-9" />
             </div>
             <Chips fill value={filter} onChange={setFilter} options={[
               { value: "all", label: "Tutte" },

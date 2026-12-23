@@ -122,6 +122,9 @@ export function decode(raw: string): Decoded | { error: string } {
   const year = (recent ? 2000 : 1900) + yy;
 
   const belfiore = code[11] + undoOmocodia(code.slice(12, 15));
+  // the century is a guess, so the day must exist in at least one of the two possible years
+  const longest = Math.max(...[1900 + yy, year].map((y) => new Date(y, monthIndex + 1, 0).getDate()));
+  if (day > longest) return { error: `Giorno di nascita non valido (${day} ${MONTH_NAMES[monthIndex]}).` };
   const expectedCheck = checkChar(code.slice(0, 15));
 
   return {

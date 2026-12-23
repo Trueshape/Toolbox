@@ -5,6 +5,7 @@ import { useUnsaved } from "../ui/unsaved";
 import { Field, TextInput, Toggle, Chips, Segmented, Select, Slider, Button, IconButton, Notice, Stack, Row, cx } from "../ui/kit";
 import { useUi } from "../ui/tokens";
 import { AUDIO_FORMATS, DEFAULT_AUDIO_OPTIONS, MP3_BITRATES, encodeAudio } from "../lib/audioEncoders";
+import { sourceSampleRate } from "../lib/audioRate";
 import type { AudioFormat, AudioOptions, Mp3Setting } from "../lib/audioEncoders";
 import { applyVolume, durationOf, formatTime, levelsOf, normalizeGain, sliceAudio, splitRanges, trackGainDb, waveformPeaks } from "../lib/audioOps";
 import type { Pcm } from "../lib/audioOps";
@@ -72,9 +73,15 @@ export default function AudioEditor() {
     setError(null);
     setBusy("Lettura del file…");
     try {
-      const ctx = new AudioContext();
-      const decoded = await ctx.decodeAudioData(await picked.arrayBuffer());
-      void ctx.close();
+      const data = await picked.arrayBuffer();
+      const rate = sourceSampleRate(new Uint8Array(data));
+      const ctx = rate ? new OfflineAudioContext(1, 1, rate) : new AudioContext();
+      let decoded: AudioBuffer;
+      try {
+        decoded = await ctx.decodeAudioData(data);
+      } finally {
+        if (ctx instanceof AudioContext) void ctx.close();
+      }
       const pcm: Pcm = { sampleRate: decoded.sampleRate, channels: Array.from({ length: decoded.numberOfChannels }, (_, c) => decoded.getChannelData(c).slice()) };
       setFile({ pcm, name: picked.name.replace(/\.[^.]+$/, "") || "audio", size: picked.size, levels: levelsOf(pcm) });
       setStart(0);
@@ -176,7 +183,7 @@ export default function AudioEditor() {
               <canvas ref={canvas} width={960} height={140} className={cx("w-full h-28 border", u.divider)} />
               <div className="space-y-1">
                 <Row label="File" value={file.name} />
-                <Row label="Durata" value={`${formatTime(duration)} · ${file.pcm.sampleRate} Hz · ${file.pcm.channels.length === 1 ? "mono" : "stereo"} · ${formatBytes(file.size)}`} />
+                <Row label="Durata" value={`${formatTime(duration)} · ${file.pcm.sampleRate} Hz · ${file.pcm.channels.length === 1 ? "mono" : file.pcm.channels.length === 2 ? "stereo" : `${file.pcm.channels.length} canali`} · ${formatBytes(file.size)}`} />
                 <Row label="Picco" value={fmtDb(file.levels.peakDb)} />
                 <Row label="Volume medio" value={fmtDb(file.levels.rmsDb)} />
                 <Row label="Track gain (verso -18 dB medi)" value={Number.isFinite(trackGainDb(file.levels)) ? `${trackGainDb(file.levels) > 0 ? "+" : ""}${trackGainDb(file.levels).toFixed(1)} dB` : "—"} />
@@ -249,6 +256,7 @@ export default function AudioEditor() {
           )}
         </div>
       </div>
+      {file && file.pcm.channels.length > 2 && (format === "mp3" || format === "ogg") && <Notice tone="warn">MP3 e OGG salvano solo i primi 2 canali su {file.pcm.channels.length}: per tenerli tutti scegli WAV o FLAC.</Notice>}
       {error && <Notice tone="error">{error}</Notice>}
       <Notice>Il file resta sul tuo dispositivo. Volume sopra 100% può distorcere i picchi. Non tutti i browser leggono tutti i formati: se un file non si apre, convertilo prima in WAV o MP3.</Notice>
     </Stack>

@@ -139,6 +139,8 @@ export const getToolModalSize = (toolId: string): string => {
     case "handwriting_font":
     case "radar_chart":
       return "max-w-5xl";
+    case "discord_timestamp":
+      return "max-w-4xl";
     case "dial_codes":
       return "max-w-2xl";
     case "crypto_nasdaq":

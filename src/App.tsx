@@ -1,4 +1,5 @@
 // App root: theme, language, favorites and custom tool names (saved in the browser), unsaved-work guard, landing page and tool window.
+import { MotionConfig } from "motion/react";
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { CATEGORY_ORDER, TOOLS } from "./tools/registry";
 import { getThemeClasses, type Theme } from "./theme";
@@ -168,6 +169,7 @@ export default function App() {
   const tc = getThemeClasses(activeTheme);
 
   return (
+    <MotionConfig reducedMotion="user">
     <I18nContext.Provider value={i18n}>
     <UnsavedContext.Provider value={unsaved}>
     <div className={`min-h-screen ${tc.bg} flex flex-col relative overflow-x-clip transition-colors duration-500`}>
@@ -214,13 +216,19 @@ export default function App() {
       />
 
       {pending && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/70" role="alertdialog" aria-modal="true" aria-labelledby="unsaved-title">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/70" role="alertdialog" aria-modal="true" aria-labelledby="unsaved-title" onKeyDown={(e) => {
+          // Tab stays on the two buttons of the dialog
+          if (e.key !== "Tab") return;
+          e.preventDefault();
+          const buttons = [...e.currentTarget.querySelectorAll("button")];
+          buttons[(buttons.indexOf(document.activeElement as HTMLButtonElement) + 1) % buttons.length].focus();
+        }}>
           <div className={`w-full max-w-md p-6 space-y-4 border ${tc.borderClass} bg-zinc-950 text-zinc-200 rounded-lg shadow-2xl`}>
-            <h2 id="unsaved-title" className="text-base font-semibold">Modifiche non salvate</h2>
-            <p className="text-sm text-zinc-400">{pendingReset ? "Se ripristini ora perdi il lavoro fatto su questo file. Vuoi ripristinare lo stesso?" : "Se cambi pagina ora puoi perdere il lavoro fatto su questo file. Vuoi uscire lo stesso?"}</p>
+            <h2 id="unsaved-title" className="text-base font-semibold">{i18n.t("unsaved_title")}</h2>
+            <p className="text-sm text-zinc-400">{i18n.t(pendingReset ? "unsaved_reset" : "unsaved_leave")}</p>
             <div className="flex justify-end gap-2">
-              <button type="button" autoFocus onClick={() => setPending(null)} className={`px-4 py-2 text-sm border ${tc.borderClass} ${tc.btnClassic}`}>Resta qui</button>
-              <button type="button" onClick={() => { const go = pending; dirtyKeys.current.clear(); setPending(null); go(); }} className="px-4 py-2 text-sm border border-red-500/50 text-red-300 hover:bg-red-500/10">{pendingReset ? "Ripristina" : "Cambia pagina"}</button>
+              <button type="button" autoFocus onClick={() => setPending(null)} className={`px-4 py-2 text-sm border ${tc.borderClass} ${tc.btnClassic}`}>{i18n.t("stay")}</button>
+              <button type="button" onClick={() => { const go = pending; dirtyKeys.current.clear(); setPending(null); go(); }} className="px-4 py-2 text-sm border border-red-500/50 text-red-300 hover:bg-red-500/10">{i18n.t(pendingReset ? "reset" : "leave")}</button>
             </div>
           </div>
         </div>
@@ -228,5 +236,6 @@ export default function App() {
     </div>
     </UnsavedContext.Provider>
     </I18nContext.Provider>
+    </MotionConfig>
   );
 }

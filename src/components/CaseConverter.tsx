@@ -59,7 +59,7 @@ export default function CaseConverter() {
           >
             Testo
           </SectionTitle>
-          <TextArea rows={10} value={text} onChange={(e) => setText(e.target.value)} placeholder="Scrivi o incolla qui il testo da convertire..." />
+          <TextArea rows={10} aria-label="Testo da convertire" value={text} onChange={(e) => setText(e.target.value)} placeholder="Scrivi o incolla qui il testo da convertire..." />
         </div>
 
         <div className="md:col-span-5 space-y-2">

@@ -8,8 +8,8 @@ type Op = { type: "same" | "add" | "del"; text: string; a?: number; b?: number }
 
 const MAX_LINES = 1500;
 
-const SAMPLE_A = "DailySphere è una raccolta di utilità web.\nInclude diversi calcolatori e convertitori.\nDisponibile su tutti i dispositivi.\nCreato in React e Tailwind CSS.";
-const SAMPLE_B = "DailySphere è la migliore suite di utilità web!\nInclude diversi calcolatori e convertitori.\nDisponibile su tutti i dispositivi mobili e desktop.\nCreato in React e Tailwind CSS.\nOpen source.";
+const SAMPLE_A = "Toolbox è una raccolta di utilità web.\nInclude diversi calcolatori e convertitori.\nDisponibile su tutti i dispositivi.\nCreato in React e Tailwind CSS.";
+const SAMPLE_B = "Toolbox è la migliore suite di utilità web!\nInclude diversi calcolatori e convertitori.\nDisponibile su tutti i dispositivi mobili e desktop.\nCreato in React e Tailwind CSS.\nOpen source.";
 
 /** Line diff based on the longest common subsequence. */
 function diffLines(a: string[], b: string[], norm: (s: string) => string): Op[] {

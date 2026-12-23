@@ -109,10 +109,10 @@ export default function QrGenerator() {
 
           <div className="grid grid-cols-2 gap-4">
             <Field label="Colore codice">
-              <div className="flex items-center gap-2"><input type="color" value={fg} onChange={(e) => setFg(e.target.value)} className="w-9 h-9 bg-transparent cursor-pointer" /><span className={`font-mono text-xs ${u.subtle}`}>{fg.toUpperCase()}</span></div>
+              <div className="flex items-center gap-2"><input type="color" value={fg} onChange={(e) => setFg(e.target.value)} className="w-9 h-9 bg-transparent cursor-pointer" aria-label="Colore del codice" /><span className={`font-mono text-xs ${u.subtle}`}>{fg.toUpperCase()}</span></div>
             </Field>
             <Field label="Colore sfondo">
-              <div className="flex items-center gap-2"><input type="color" value={bg} onChange={(e) => setBg(e.target.value)} className="w-9 h-9 bg-transparent cursor-pointer" /><span className={`font-mono text-xs ${u.subtle}`}>{bg.toUpperCase()}</span></div>
+              <div className="flex items-center gap-2"><input type="color" value={bg} onChange={(e) => setBg(e.target.value)} className="w-9 h-9 bg-transparent cursor-pointer" aria-label="Colore sfondo" /><span className={`font-mono text-xs ${u.subtle}`}>{bg.toUpperCase()}</span></div>
             </Field>
           </div>
           {lowContrast && <Notice tone="warn">Contrasto basso o colori invertiti: il codice potrebbe non essere letto dai telefoni.</Notice>}

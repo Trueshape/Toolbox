@@ -54,7 +54,7 @@ export default function Scoreboard() {
   const update = (change: (prev: Team[]) => Team[]) => setState((s) => ({ teams: change(s.teams), history: [...s.history.slice(-49), s.teams] }));
   const add = (id: number, step: number) => update((prev) => prev.map((t) => (t.id === id ? { ...t, score: t.score + step } : t)));
   const rename = (id: number, name: string) => setState((s) => ({ ...s, teams: s.teams.map((t) => (t.id === id ? { ...t, name } : t)) }));
-  const undo = () => setState((s) => (s.history.length ? { teams: s.history[s.history.length - 1], history: s.history.slice(0, -1) } : s));
+  const undo = () => setState((s) => (s.history.length ? { teams: s.history[s.history.length - 1].map((t) => ({ ...t, name: s.teams.find((c) => c.id === t.id)?.name ?? t.name })), history: s.history.slice(0, -1) } : s));
   const toggleFull = () => {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     else box.current?.requestFullscreen?.().catch(() => {});

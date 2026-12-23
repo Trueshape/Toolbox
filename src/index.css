@@ -62,7 +62,12 @@
 .shape-pop { animation: shape-pop 0.35s ease-out; }
 .dash-flow { animation: dash-flow 2.5s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .shape-pop, .dash-flow { animation: none; }
+  .shape-pop, .dash-flow, .animate-pulse { animation: none; }
+}
+
+/* Sliders are thin: the clickable area is at least 24px high (WCAG 2.5.8). */
+input[type="range"] {
+  min-height: 24px;
 }
 
 /* Decision maker: dice tumble while rolling */

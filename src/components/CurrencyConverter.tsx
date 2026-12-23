@@ -81,7 +81,7 @@ export default function CurrencyConverter() {
         <RefreshCw className={cx("w-4 h-4", status.kind === "loading" && "animate-spin")} />
       </HeaderAction>
 
-      {status.kind === "error" && <Notice tone="warn">Impossibile contattare il servizio di cambio: i risultati usano valori indicativi fissi.</Notice>}
+      {status.kind === "error" && <Notice tone="warn">Impossibile contattare il servizio di cambio: {rates === FALLBACK_RATES ? "i risultati usano valori indicativi fissi." : "restano gli ultimi tassi scaricati."}</Notice>}
 
       <Field label="Importo">
         <TextInput type="number" inputMode="decimal" step="any" min="0" max="1000000000000" decimals={2} value={amount} onChange={(e) => setAmount(e.target.value)} prefixText={CURRENCIES[from].symbol} />

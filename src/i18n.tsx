@@ -30,7 +30,7 @@ const UI: Record<Lang, Dict> = {
     back: "Indietro", category: "Categoria", tool_one: "STRUMENTO", tool_many: "STRUMENTI",
     none_found: "NESSUNO STRUMENTO TROVATO NEL SISTEMA.", reset_filters: "RIPRISTINA FILTRI", rename: "Rinomina", rename_tool: "Rinomina strumento", save: "Salva",
     info_show: "Mostra spiegazioni", info_hide: "Nascondi spiegazioni",
-    prev: "Precedente", next: "Successivo", tool_of: "STRUMENTO", language: "Lingua", settings: "Impostazioni", settings_close: "Chiudi impostazioni", close: "Chiudi",
+    unsaved_title: "Modifiche non salvate", unsaved_reset: "Se ripristini ora perdi il lavoro fatto su questo file. Vuoi ripristinare lo stesso?", unsaved_leave: "Se cambi pagina ora puoi perdere il lavoro fatto su questo file. Vuoi uscire lo stesso?", stay: "Resta qui", reset: "Ripristina", leave: "Cambia pagina", reset_values: "Ripristina i valori iniziali", loading: "Caricamento…", prev: "Precedente", next: "Successivo", tool_of: "STRUMENTO", language: "Lingua", settings: "Impostazioni", settings_close: "Chiudi impostazioni", close: "Chiudi",
   },
   en: {
     nav_all: "All tools", nav_calcolo: "Calculators", nav_convertitori: "Converters", nav_immagini: "Images", nav_testo: "Text", nav_pdf: "PDF", nav_produttivita: "Productivity", nav_creative: "Utilities", nav_preferiti: "Favorites", fav_add: "Add to favorites", fav_remove: "Remove from favorites", fav_empty: "No favorites yet: use the heart in a tool's header.",
@@ -40,7 +40,7 @@ const UI: Record<Lang, Dict> = {
     back: "Back", category: "Category", tool_one: "TOOL", tool_many: "TOOLS",
     none_found: "NO TOOL FOUND.", reset_filters: "RESET FILTERS", rename: "Rename", rename_tool: "Rename tool", save: "Save",
     info_show: "Show explanations", info_hide: "Hide explanations",
-    prev: "Previous", next: "Next", tool_of: "TOOL", language: "Language", settings: "Settings", settings_close: "Close settings", close: "Close",
+    unsaved_title: "Unsaved changes", unsaved_reset: "Resetting now loses your work on this file. Reset anyway?", unsaved_leave: "Leaving this page may lose your work on this file. Leave anyway?", stay: "Stay here", reset: "Reset", leave: "Leave page", reset_values: "Restore default values", loading: "Loading…", prev: "Previous", next: "Next", tool_of: "TOOL", language: "Language", settings: "Settings", settings_close: "Close settings", close: "Close",
   },
   es: {
     nav_all: "Todas las herramientas", nav_calcolo: "Cálculos", nav_convertitori: "Conversores", nav_immagini: "Imágenes", nav_testo: "Texto", nav_pdf: "PDF", nav_produttivita: "Productividad", nav_creative: "Utilidades", nav_preferiti: "Favoritos", fav_add: "Añadir a favoritos", fav_remove: "Quitar de favoritos", fav_empty: "Aún no hay favoritos: usa el corazón en la cabecera de una herramienta.",
@@ -50,7 +50,7 @@ const UI: Record<Lang, Dict> = {
     back: "Atrás", category: "Categoría", tool_one: "HERRAMIENTA", tool_many: "HERRAMIENTAS",
     none_found: "NO SE ENCONTRÓ NINGUNA HERRAMIENTA.", reset_filters: "RESTABLECER FILTROS", rename: "Renombrar", rename_tool: "Renombrar herramienta", save: "Guardar",
     info_show: "Mostrar explicaciones", info_hide: "Ocultar explicaciones",
-    prev: "Anterior", next: "Siguiente", tool_of: "HERRAMIENTA", language: "Idioma", settings: "Ajustes", settings_close: "Cerrar ajustes", close: "Cerrar",
+    unsaved_title: "Cambios sin guardar", unsaved_reset: "Si restableces ahora perderás el trabajo hecho en este archivo. ¿Restablecer de todos modos?", unsaved_leave: "Si cambias de página puedes perder el trabajo hecho en este archivo. ¿Salir de todos modos?", stay: "Quedarme", reset: "Restablecer", leave: "Cambiar de página", reset_values: "Restablecer los valores iniciales", loading: "Cargando…", prev: "Anterior", next: "Siguiente", tool_of: "HERRAMIENTA", language: "Idioma", settings: "Ajustes", settings_close: "Cerrar ajustes", close: "Cerrar",
   },
   de: {
     nav_all: "Alle Tools", nav_calcolo: "Rechner", nav_convertitori: "Umrechner", nav_immagini: "Bilder", nav_testo: "Text", nav_pdf: "PDF", nav_produttivita: "Produktivität", nav_creative: "Hilfsmittel", nav_preferiti: "Favoriten", fav_add: "Zu Favoriten hinzufügen", fav_remove: "Aus Favoriten entfernen", fav_empty: "Noch keine Favoriten: nutze das Herz in der Kopfzeile eines Tools.",
@@ -60,7 +60,7 @@ const UI: Record<Lang, Dict> = {
     back: "Zurück", category: "Kategorie", tool_one: "TOOL", tool_many: "TOOLS",
     none_found: "KEIN TOOL GEFUNDEN.", reset_filters: "FILTER ZURÜCKSETZEN", rename: "Umbenennen", rename_tool: "Tool umbenennen", save: "Speichern",
     info_show: "Erklärungen anzeigen", info_hide: "Erklärungen ausblenden",
-    prev: "Zurück", next: "Weiter", tool_of: "TOOL", language: "Sprache", settings: "Einstellungen", settings_close: "Einstellungen schließen", close: "Schließen",
+    unsaved_title: "Nicht gespeicherte Änderungen", unsaved_reset: "Wenn du jetzt zurücksetzt, geht die Arbeit an dieser Datei verloren. Trotzdem zurücksetzen?", unsaved_leave: "Wenn du die Seite wechselst, kann die Arbeit an dieser Datei verloren gehen. Trotzdem verlassen?", stay: "Hier bleiben", reset: "Zurücksetzen", leave: "Seite wechseln", reset_values: "Ausgangswerte wiederherstellen", loading: "Wird geladen…", prev: "Zurück", next: "Weiter", tool_of: "TOOL", language: "Sprache", settings: "Einstellungen", settings_close: "Einstellungen schließen", close: "Schließen",
   },
   fr: {
     nav_all: "Tous les outils", nav_calcolo: "Calculs", nav_convertitori: "Convertisseurs", nav_immagini: "Images", nav_testo: "Texte", nav_pdf: "PDF", nav_produttivita: "Productivité", nav_creative: "Utilitaires", nav_preferiti: "Favoris", fav_add: "Ajouter aux favoris", fav_remove: "Retirer des favoris", fav_empty: "Aucun favori : utilisez le cœur dans l'en-tête d'un outil.",
@@ -70,19 +70,19 @@ const UI: Record<Lang, Dict> = {
     back: "Retour", category: "Catégorie", tool_one: "OUTIL", tool_many: "OUTILS",
     none_found: "AUCUN OUTIL TROUVÉ.", reset_filters: "RÉINITIALISER LES FILTRES", rename: "Renommer", rename_tool: "Renommer l’outil", save: "Enregistrer",
     info_show: "Afficher les explications", info_hide: "Masquer les explications",
-    prev: "Précédent", next: "Suivant", tool_of: "OUTIL", language: "Langue", settings: "Paramètres", settings_close: "Fermer les paramètres", close: "Fermer",
+    unsaved_title: "Modifications non enregistrées", unsaved_reset: "Si vous réinitialisez maintenant, le travail sur ce fichier sera perdu. Réinitialiser quand même ?", unsaved_leave: "Si vous changez de page, le travail sur ce fichier peut être perdu. Quitter quand même ?", stay: "Rester ici", reset: "Réinitialiser", leave: "Changer de page", reset_values: "Rétablir les valeurs initiales", loading: "Chargement…", prev: "Précédent", next: "Suivant", tool_of: "OUTIL", language: "Langue", settings: "Paramètres", settings_close: "Fermer les paramètres", close: "Fermer",
   },
   pt: {
-    nav_all: "Todas as ferramentas", nav_calcolo: "Cálculos", nav_convertitori: "Conversores", nav_immagini: "Imagens", nav_testo: "Texto", nav_pdf: "PDF", nav_produttivita: "Produtividade", nav_creative: "Utilitários", nav_preferiti: "Favoritos", fav_add: "Adicionar aos favoritos", fav_remove: "Remover dos favoritos", fav_empty: "Ainda não há favoritos: usa o coração no cabeçalho de uma ferramenta.", search: "Procurar ferramenta ou função...", style: "Estilo:", select_interface: "Escolher interface", theme_artistic: "Minimalista, estilo editorial", theme_immersive: "Terminal cyber, detalhes néon, fósforo", theme_sophisticated: "Premium escuro, cantos suaves, gradientes", select_category: "Escolher categoria", select_category_sub: "Explora as ferramentas agrupadas por tipo de uso.", back: "Voltar", category: "Categoria", tool_one: "FERRAMENTA", tool_many: "FERRAMENTAS", none_found: "NENHUMA FERRAMENTA ENCONTRADA.", reset_filters: "REPOR FILTROS", rename: "Mudar o nome", rename_tool: "Mudar o nome da ferramenta", save: "Guardar", info_show: "Mostrar explicações", info_hide: "Ocultar explicações", prev: "Anterior", next: "Seguinte", tool_of: "FERRAMENTA", language: "Idioma", settings: "Definições", settings_close: "Fechar definições", close: "Fechar",
+    nav_all: "Todas as ferramentas", nav_calcolo: "Cálculos", nav_convertitori: "Conversores", nav_immagini: "Imagens", nav_testo: "Texto", nav_pdf: "PDF", nav_produttivita: "Produtividade", nav_creative: "Utilitários", nav_preferiti: "Favoritos", fav_add: "Adicionar aos favoritos", fav_remove: "Remover dos favoritos", fav_empty: "Ainda não há favoritos: usa o coração no cabeçalho de uma ferramenta.", search: "Procurar ferramenta ou função...", style: "Estilo:", select_interface: "Escolher interface", theme_artistic: "Minimalista, estilo editorial", theme_immersive: "Terminal cyber, detalhes néon, fósforo", theme_sophisticated: "Premium escuro, cantos suaves, gradientes", select_category: "Escolher categoria", select_category_sub: "Explora as ferramentas agrupadas por tipo de uso.", back: "Voltar", category: "Categoria", tool_one: "FERRAMENTA", tool_many: "FERRAMENTAS", none_found: "NENHUMA FERRAMENTA ENCONTRADA.", reset_filters: "REPOR FILTROS", rename: "Mudar o nome", rename_tool: "Mudar o nome da ferramenta", save: "Guardar", info_show: "Mostrar explicações", info_hide: "Ocultar explicações", unsaved_title: "Alterações não guardadas", unsaved_reset: "Se repuseres agora, perdes o trabalho feito neste ficheiro. Repor mesmo assim?", unsaved_leave: "Se mudares de página podes perder o trabalho feito neste ficheiro. Sair mesmo assim?", stay: "Ficar aqui", reset: "Repor", leave: "Mudar de página", reset_values: "Repor os valores iniciais", loading: "A carregar…", prev: "Anterior", next: "Seguinte", tool_of: "FERRAMENTA", language: "Idioma", settings: "Definições", settings_close: "Fechar definições", close: "Fechar",
   },
   ja: {
-    nav_all: "すべてのツール", nav_calcolo: "計算", nav_convertitori: "変換", nav_immagini: "画像", nav_testo: "テキスト", nav_pdf: "PDF", nav_produttivita: "生産性", nav_creative: "ユーティリティ", nav_preferiti: "お気に入り", fav_add: "お気に入りに追加", fav_remove: "お気に入りから削除", fav_empty: "お気に入りはまだありません。ツールのヘッダーにあるハートを使ってください。", search: "ツールや機能を検索...", style: "スタイル:", select_interface: "インターフェースを選択", theme_artistic: "ミニマル、エディトリアル調", theme_immersive: "サイバー端末、ネオン、蛍光", theme_sophisticated: "プレミアムダーク、丸い角、グラデーション", select_category: "カテゴリーを選択", select_category_sub: "用途別にまとめたツールを探せます。", back: "戻る", category: "カテゴリー", tool_one: "ツール", tool_many: "ツール", none_found: "ツールが見つかりません。", reset_filters: "フィルターをリセット", rename: "名前を変更", rename_tool: "ツール名を変更", save: "保存", info_show: "説明を表示", info_hide: "説明を隠す", prev: "前へ", next: "次へ", tool_of: "ツール", language: "言語", settings: "設定", settings_close: "設定を閉じる", close: "閉じる",
+    nav_all: "すべてのツール", nav_calcolo: "計算", nav_convertitori: "変換", nav_immagini: "画像", nav_testo: "テキスト", nav_pdf: "PDF", nav_produttivita: "生産性", nav_creative: "ユーティリティ", nav_preferiti: "お気に入り", fav_add: "お気に入りに追加", fav_remove: "お気に入りから削除", fav_empty: "お気に入りはまだありません。ツールのヘッダーにあるハートを使ってください。", search: "ツールや機能を検索...", style: "スタイル:", select_interface: "インターフェースを選択", theme_artistic: "ミニマル、エディトリアル調", theme_immersive: "サイバー端末、ネオン、蛍光", theme_sophisticated: "プレミアムダーク、丸い角、グラデーション", select_category: "カテゴリーを選択", select_category_sub: "用途別にまとめたツールを探せます。", back: "戻る", category: "カテゴリー", tool_one: "ツール", tool_many: "ツール", none_found: "ツールが見つかりません。", reset_filters: "フィルターをリセット", rename: "名前を変更", rename_tool: "ツール名を変更", save: "保存", info_show: "説明を表示", info_hide: "説明を隠す", unsaved_title: "未保存の変更", unsaved_reset: "今リセットすると、このファイルの作業内容が失われます。リセットしますか？", unsaved_leave: "ページを移動すると、このファイルの作業内容が失われる可能性があります。移動しますか？", stay: "このまま", reset: "リセット", leave: "移動する", reset_values: "初期値に戻す", loading: "読み込み中…", prev: "前へ", next: "次へ", tool_of: "ツール", language: "言語", settings: "設定", settings_close: "設定を閉じる", close: "閉じる",
   },
   ru: {
-    nav_all: "Все инструменты", nav_calcolo: "Расчёты", nav_convertitori: "Конвертеры", nav_immagini: "Изображения", nav_testo: "Текст", nav_pdf: "PDF", nav_produttivita: "Продуктивность", nav_creative: "Утилиты", nav_preferiti: "Избранное", fav_add: "Добавить в избранное", fav_remove: "Убрать из избранного", fav_empty: "В избранном пока пусто: нажмите на сердечко в заголовке инструмента.", search: "Искать инструмент или функцию...", style: "Стиль:", select_interface: "Выбор интерфейса", theme_artistic: "Минимализм, журнальный стиль", theme_immersive: "Кибертерминал, неон, люминофор", theme_sophisticated: "Премиальная тёмная, мягкие углы, градиенты", select_category: "Выберите категорию", select_category_sub: "Инструменты, сгруппированные по назначению.", back: "Назад", category: "Категория", tool_one: "ИНСТРУМЕНТ", tool_many: "ИНСТРУМЕНТЫ", none_found: "ИНСТРУМЕНТЫ НЕ НАЙДЕНЫ.", reset_filters: "СБРОСИТЬ ФИЛЬТРЫ", rename: "Переименовать", rename_tool: "Переименовать инструмент", save: "Сохранить", info_show: "Показать пояснения", info_hide: "Скрыть пояснения", prev: "Назад", next: "Далее", tool_of: "ИНСТРУМЕНТ", language: "Язык", settings: "Настройки", settings_close: "Закрыть настройки", close: "Закрыть",
+    nav_all: "Все инструменты", nav_calcolo: "Расчёты", nav_convertitori: "Конвертеры", nav_immagini: "Изображения", nav_testo: "Текст", nav_pdf: "PDF", nav_produttivita: "Продуктивность", nav_creative: "Утилиты", nav_preferiti: "Избранное", fav_add: "Добавить в избранное", fav_remove: "Убрать из избранного", fav_empty: "В избранном пока пусто: нажмите на сердечко в заголовке инструмента.", search: "Искать инструмент или функцию...", style: "Стиль:", select_interface: "Выбор интерфейса", theme_artistic: "Минимализм, журнальный стиль", theme_immersive: "Кибертерминал, неон, люминофор", theme_sophisticated: "Премиальная тёмная, мягкие углы, градиенты", select_category: "Выберите категорию", select_category_sub: "Инструменты, сгруппированные по назначению.", back: "Назад", category: "Категория", tool_one: "ИНСТРУМЕНТ", tool_many: "ИНСТРУМЕНТЫ", none_found: "ИНСТРУМЕНТЫ НЕ НАЙДЕНЫ.", reset_filters: "СБРОСИТЬ ФИЛЬТРЫ", rename: "Переименовать", rename_tool: "Переименовать инструмент", save: "Сохранить", info_show: "Показать пояснения", info_hide: "Скрыть пояснения", unsaved_title: "Несохранённые изменения", unsaved_reset: "Если сбросить сейчас, работа над этим файлом будет потеряна. Всё равно сбросить?", unsaved_leave: "При переходе на другую страницу работа над этим файлом может быть потеряна. Всё равно выйти?", stay: "Остаться", reset: "Сбросить", leave: "Уйти", reset_values: "Восстановить исходные значения", loading: "Загрузка…", prev: "Назад", next: "Далее", tool_of: "ИНСТРУМЕНТ", language: "Язык", settings: "Настройки", settings_close: "Закрыть настройки", close: "Закрыть",
   },
   zh: {
-    nav_all: "全部工具", nav_calcolo: "计算", nav_convertitori: "转换", nav_immagini: "图片", nav_testo: "文本", nav_pdf: "PDF", nav_produttivita: "效率", nav_creative: "实用工具", nav_preferiti: "收藏", fav_add: "加入收藏", fav_remove: "取消收藏", fav_empty: "还没有收藏：点击工具标题栏中的爱心即可收藏。", search: "搜索工具或功能...", style: "风格：", select_interface: "选择界面", theme_artistic: "极简，杂志风格", theme_immersive: "赛博终端，霓虹细节，荧光", theme_sophisticated: "高级深色，圆角，渐变", select_category: "选择分类", select_category_sub: "按用途分组浏览各类工具。", back: "返回", category: "分类", tool_one: "个工具", tool_many: "个工具", none_found: "未找到工具。", reset_filters: "重置筛选", rename: "重命名", rename_tool: "重命名工具", save: "保存", info_show: "显示说明", info_hide: "隐藏说明", prev: "上一个", next: "下一个", tool_of: "工具", language: "语言", settings: "设置", settings_close: "关闭设置", close: "关闭",
+    nav_all: "全部工具", nav_calcolo: "计算", nav_convertitori: "转换", nav_immagini: "图片", nav_testo: "文本", nav_pdf: "PDF", nav_produttivita: "效率", nav_creative: "实用工具", nav_preferiti: "收藏", fav_add: "加入收藏", fav_remove: "取消收藏", fav_empty: "还没有收藏：点击工具标题栏中的爱心即可收藏。", search: "搜索工具或功能...", style: "风格：", select_interface: "选择界面", theme_artistic: "极简，杂志风格", theme_immersive: "赛博终端，霓虹细节，荧光", theme_sophisticated: "高级深色，圆角，渐变", select_category: "选择分类", select_category_sub: "按用途分组浏览各类工具。", back: "返回", category: "分类", tool_one: "个工具", tool_many: "个工具", none_found: "未找到工具。", reset_filters: "重置筛选", rename: "重命名", rename_tool: "重命名工具", save: "保存", info_show: "显示说明", info_hide: "隐藏说明", unsaved_title: "有未保存的更改", unsaved_reset: "现在重置会丢失对此文件所做的工作。仍要重置吗？", unsaved_leave: "离开此页面可能会丢失对此文件所做的工作。仍要离开吗？", stay: "留在此页", reset: "重置", leave: "离开", reset_values: "恢复初始值", loading: "加载中…", prev: "上一个", next: "下一个", tool_of: "工具", language: "语言", settings: "设置", settings_close: "关闭设置", close: "关闭",
   },
 };
 
@@ -91,7 +91,7 @@ type ToolText = { name: string; description: string };
 /** Tool names and descriptions for the non-Italian languages (Italian comes from the registry). */
 const TOOL_TEXT: Record<Exclude<Lang, "it">, Record<string, ToolText>> = {
   en: {
-    currency: { name: "Currency", description: "Live exchange rates for the main world currencies." },
+    currency: { name: "Currency", description: "Daily exchange rates for the main world currencies." },
     units: { name: "Unit converter", description: "Length, weight, area, volume, speed, energy, temperature and data size (bytes, MB, GB)." },
     color: { name: "Color palette & picker", description: "Pick colors, see HEX/RGB/HSL codes and generate harmonious palettes." },
     color_extractor: { name: "Color extractor", description: "Get the main colors of an image, with percentages, HEX/RGB codes and CSS variables." },
@@ -157,7 +157,7 @@ const TOOL_TEXT: Record<Exclude<Lang, "it">, Record<string, ToolText>> = {
     scoreboard: { name: "Online scoreboard", description: "Keep score for 2-6 teams with undo and full screen, great for games, sports and nights with friends." },
   },
   es: {
-    currency: { name: "Divisas", description: "Tipos de cambio en vivo de las principales monedas del mundo." },
+    currency: { name: "Divisas", description: "Tipos de cambio diarios de las principales monedas del mundo." },
     units: { name: "Conversor de unidades", description: "Longitud, peso, área, volumen, velocidad, energía, temperatura y tamaño de datos (bytes, MB, GB)." },
     color: { name: "Paleta y selector de colores", description: "Elige colores, consulta los códigos HEX/RGB/HSL y genera paletas armónicas." },
     color_extractor: { name: "Extractor de colores", description: "Obtén los colores principales de una imagen, con porcentajes, códigos HEX/RGB y variables CSS." },
@@ -223,7 +223,7 @@ const TOOL_TEXT: Record<Exclude<Lang, "it">, Record<string, ToolText>> = {
     scoreboard: { name: "Marcador online", description: "Lleva los puntos de 2 a 6 equipos con deshacer y pantalla completa, ideal para juegos y deporte." },
   },
   de: {
-    currency: { name: "Währung", description: "Aktuelle Wechselkurse der wichtigsten Währungen der Welt." },
+    currency: { name: "Währung", description: "Täglich aktualisierte Wechselkurse der wichtigsten Währungen der Welt." },
     units: { name: "Einheitenumrechner", description: "Länge, Gewicht, Fläche, Volumen, Tempo, Energie, Temperatur und Datengröße (Byte, MB, GB)." },
     color: { name: "Farbpalette & Farbwähler", description: "Wähle Farben, sieh HEX/RGB/HSL-Codes und erzeuge harmonische Paletten." },
     color_extractor: { name: "Farbextraktor", description: "Ermittle die Hauptfarben eines Bildes mit Anteilen, HEX/RGB-Codes und CSS-Variablen." },
@@ -289,7 +289,7 @@ const TOOL_TEXT: Record<Exclude<Lang, "it">, Record<string, ToolText>> = {
     scoreboard: { name: "Online-Anzeigetafel", description: "Zähle Punkte für 2-6 Teams mit Rückgängig und Vollbild, ideal für Spiele und Sport." },
   },
   fr: {
-    currency: { name: "Devises", description: "Taux de change en direct des principales devises du monde." },
+    currency: { name: "Devises", description: "Taux de change quotidiens des principales devises du monde." },
     units: { name: "Convertisseur d’unités", description: "Longueur, poids, surface, volume, vitesse, énergie, température et taille de données (octets, Mo, Go)." },
     color: { name: "Palette et sélecteur de couleurs", description: "Choisis des couleurs, consulte les codes HEX/RGB/HSL et génère des palettes harmonieuses." },
     color_extractor: { name: "Extracteur de couleurs", description: "Récupère les couleurs principales d’une image, avec pourcentages, codes HEX/RGB et variables CSS." },
@@ -355,7 +355,7 @@ const TOOL_TEXT: Record<Exclude<Lang, "it">, Record<string, ToolText>> = {
     scoreboard: { name: "Tableau de score en ligne", description: "Compte les points de 2 à 6 équipes avec annulation et plein écran, idéal pour jeux et sport." },
   },
   pt: {
-    currency: { name: "Moeda", description: "Taxas de câmbio em tempo real das principais moedas do mundo." },
+    currency: { name: "Moeda", description: "Taxas de câmbio diárias das principais moedas do mundo." },
     units: { name: "Conversor de unidades", description: "Comprimento, peso, área, volume, velocidade, energia, temperatura e tamanho de dados (bytes, MB, GB)." },
     color: { name: "Paleta e seletor de cores", description: "Escolhe cores, vê os códigos HEX/RGB/HSL e gera paletas harmoniosas." },
     color_extractor: { name: "Extrator de cores", description: "Obtém as cores principais de uma imagem, com percentagens, códigos HEX/RGB e variáveis CSS." },
@@ -421,7 +421,7 @@ const TOOL_TEXT: Record<Exclude<Lang, "it">, Record<string, ToolText>> = {
     scoreboard: { name: "Marcador online", description: "Conta os pontos de 2 a 6 equipas com anular e ecrã inteiro, ideal para jogos e desporto." },
   },
   ja: {
-    currency: { name: "通貨換算", description: "世界の主要通貨のリアルタイム為替レート。" },
+    currency: { name: "通貨換算", description: "世界の主要通貨の為替レート（毎日更新）。" },
     units: { name: "単位換算", description: "長さ、重さ、面積、体積、速度、エネルギー、温度、データ量（バイト、MB、GB）。" },
     color: { name: "カラーパレットとピッカー", description: "色を選び、HEX/RGB/HSL コードを確認し、調和のとれたパレットを作成。" },
     color_extractor: { name: "カラー抽出", description: "画像の主要な色を割合、HEX/RGB コード、CSS 変数付きで取得。" },
@@ -487,7 +487,7 @@ const TOOL_TEXT: Record<Exclude<Lang, "it">, Record<string, ToolText>> = {
     scoreboard: { name: "オンライン得点板", description: "2〜6 チームの得点を記録。取り消しと全画面に対応し、ゲームやスポーツに最適。" },
   },
   ru: {
-    currency: { name: "Валюта", description: "Актуальные курсы основных мировых валют." },
+    currency: { name: "Валюта", description: "Ежедневно обновляемые курсы основных мировых валют." },
     units: { name: "Конвертер единиц", description: "Длина, вес, площадь, объём, скорость, энергия, температура и объём данных (байты, МБ, ГБ)." },
     color: { name: "Палитра и выбор цвета", description: "Выбирайте цвета, смотрите коды HEX/RGB/HSL и создавайте гармоничные палитры." },
     color_extractor: { name: "Извлечение цветов", description: "Основные цвета изображения с долями, кодами HEX/RGB и переменными CSS." },
@@ -553,7 +553,7 @@ const TOOL_TEXT: Record<Exclude<Lang, "it">, Record<string, ToolText>> = {
     scoreboard: { name: "Онлайн-табло", description: "Счёт для 2–6 команд с отменой и полноэкранным режимом, для игр и спорта." },
   },
   zh: {
-    currency: { name: "货币换算", description: "全球主要货币的实时汇率。" },
+    currency: { name: "货币换算", description: "全球主要货币的每日汇率。" },
     units: { name: "单位换算", description: "长度、重量、面积、体积、速度、能量、温度和数据大小（字节、MB、GB）。" },
     color: { name: "调色板与取色器", description: "选取颜色，查看 HEX/RGB/HSL 代码，生成和谐的配色。" },
     color_extractor: { name: "颜色提取", description: "提取图片的主要颜色，附带占比、HEX/RGB 代码和 CSS 变量。" },

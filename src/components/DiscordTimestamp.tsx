@@ -50,8 +50,8 @@ export default function DiscordTimestamp() {
 
   return (
     <Stack>
-      <div className="space-y-6">
-        <div className="space-y-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="space-y-4 min-w-0">
           <SectionTitle>Timestamp</SectionTitle>
           <div className="grid grid-cols-2 gap-3">
             <Field label="Data"><DatePicker value={date} onChange={setDate} /></Field>
@@ -84,10 +84,10 @@ export default function DiscordTimestamp() {
           )}
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-4 min-w-0">
           <SectionTitle>Formattazione testo</SectionTitle>
           <Field label="Testo">
-            <TextArea rows={4} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Scrivi il testo da formattare..." />
+            <TextArea rows={8} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Scrivi il testo da formattare..." />
           </Field>
           <Chips value={markupId} onChange={setMarkupId} options={MARKUP.map((m) => ({ value: m.id, label: m.label }))} />
           <Panel inset className="relative min-h-[88px]">

@@ -5,6 +5,7 @@ import { Field, TextInput, Toggle, Chips, Slider, Button, IconButton, Panel, Sec
 import { useUi } from "../ui/tokens";
 import { ImageDrop } from "../ui/ImageDrop";
 import type { ImageSourceState } from "../ui/ImageDrop";
+import { download } from "../lib/imageOps";
 import { encodeBmp, encodeGif, encodeIco, encodeTiff } from "../lib/imageEncoders";
 import { MAX_SIDE, formatBytes } from "../lib/imageOps";
 import { otherSide, sizeError } from "../lib/imageSize";
@@ -91,12 +92,7 @@ export default function ImageConverter({ image }: { image: ImageSourceState }) {
         return;
       }
       setOutputSize(blob.size);
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${source.name}_convertito.${EXTENSION[format]}`;
-      a.click();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      download(blob, `${source.name}_convertito.${EXTENSION[format]}`);
     };
     if (format === "bmp" || format === "tiff" || format === "gif") {
       const pixels = ctx.getImageData(0, 0, w, h);

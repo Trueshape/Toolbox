@@ -176,7 +176,7 @@ export const TOOLS: ToolItem[] = [
   {
     id: "currency",
     name: "Valuta",
-    description: "Tassi di cambio aggiornati in tempo reale per le principali monete mondiali.",
+    description: "Tassi di cambio aggiornati ogni giorno per le principali monete mondiali.",
     icon: ArrowLeftRight,
     colorClass: "border-indigo-900/30 hover:border-indigo-500/50",
     glowClass: "shadow-indigo-950/20 hover:shadow-indigo-500/5",
@@ -472,8 +472,8 @@ export const TOOLS: ToolItem[] = [
   },
   {
     id: "discord_timestamp",
-    name: "Discord superscript & timestamps",
-    description: "Genera marcatori temporali dinamici (Unix), apici superscript e stili di chat speciali per Discord.",
+    name: "Discord timestamps & formattazione",
+    description: "Genera marcatori temporali dinamici (Unix) e stili di chat speciali per Discord.",
     icon: MessageSquare,
     colorClass: "border-indigo-900/30 hover:border-indigo-500/50",
     glowClass: "shadow-indigo-950/20 hover:shadow-indigo-500/5",

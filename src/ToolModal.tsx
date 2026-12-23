@@ -223,8 +223,8 @@ export default function ToolModal({
                   <button
                     onClick={reset}
                     className={`p-1.5 transition-colors border ${tc.borderClass} ${tc.btnClassic}`}
-                    title="Ripristina i valori iniziali"
-                    aria-label="Ripristina i valori iniziali"
+                    title={t("reset_values")}
+                    aria-label={t("reset_values")}
                     id="btn-reset-tool"
                   >
                     <RotateCcw className="w-4 h-4" />
@@ -272,7 +272,7 @@ export default function ToolModal({
                   {/* PDF tools have a minimum height: their content sits in the middle of it, not glued to the top */}
                   <div className={activeTool.category === "pdf" ? "my-auto" : undefined}>
                     <ToolErrorBoundary key={`${activeTool.id}:${resets}`}>
-                      <Suspense fallback={<div className="p-8 font-mono text-sm text-zinc-500">Caricamento…</div>}>
+                      <Suspense fallback={<div className="p-8 font-mono text-sm text-zinc-500">{t("loading")}</div>}>
                         <activeTool.component showSettings={showSettings} />
                       </Suspense>
                     </ToolErrorBoundary>
@@ -286,7 +286,7 @@ export default function ToolModal({
             <div className={tc.modalFooter}>
               <button
                 onClick={onPrev}
-                className="flex items-center gap-1.5 text-zinc-500 hover:text-zinc-200 transition-colors font-mono uppercase text-[10px] tracking-wider"
+                className="flex items-center gap-1.5 py-1 -my-1 text-zinc-500 hover:text-zinc-200 transition-colors font-mono uppercase text-[10px] tracking-wider"
                 id="btn-prev-tool"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -299,7 +299,7 @@ export default function ToolModal({
 
               <button
                 onClick={onNext}
-                className="flex items-center gap-1.5 text-zinc-500 hover:text-zinc-200 transition-colors font-mono uppercase text-[10px] tracking-wider"
+                className="flex items-center gap-1.5 py-1 -my-1 text-zinc-500 hover:text-zinc-200 transition-colors font-mono uppercase text-[10px] tracking-wider"
                 id="btn-next-tool"
               >
                 <span>{t("next")}</span>
