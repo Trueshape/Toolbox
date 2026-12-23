@@ -101,6 +101,16 @@ export default function ImageUpscaler({ image }: { image: ImageSourceState }) {
               </div>
             </Panel>
           )}
+          <div className="space-y-4 pt-2">
+            <Field label="Formato">
+              <Chips fill value={format} onChange={setFormat} options={[{ value: "png", label: "PNG" }, { value: "webp", label: "WEBP" }, { value: "jpeg", label: "JPG" }]} />
+            </Field>
+            {tooBig && <Notice tone="error">Troppo grande: scegli un ingrandimento minore (lato massimo {MAX_SIDE} px).</Notice>}
+            <div className="grid grid-cols-2 gap-2">
+              <Button variant="primary" disabled={!source || busy || tooBig} onClick={run}>{busy ? "Elaborazione..." : "Ingrandisci"}</Button>
+              <Button disabled={!result} icon={<Download className="w-3.5 h-3.5" />} onClick={() => result && source && download(result.blob, `${source.name}_x${scale}.${format === "jpeg" ? "jpg" : format}`)}>{(format === "jpeg" ? "jpg" : format).toUpperCase()}</Button>
+            </div>
+          </div>
         </div>
 
         <div className="space-y-4">
@@ -112,14 +122,6 @@ export default function ImageUpscaler({ image }: { image: ImageSourceState }) {
           <Slider label="Luminosità" value={brightness} min={-100} max={100} onChange={setBrightness} />
           <Slider label="Contrasto" value={contrast} min={-100} max={100} onChange={setContrast} />
           <Slider label="Saturazione" value={saturation} min={-100} max={100} onChange={setSaturation} />
-          <Field label="Formato">
-            <Chips fill value={format} onChange={setFormat} options={[{ value: "png", label: "PNG" }, { value: "webp", label: "WEBP" }, { value: "jpeg", label: "JPG" }]} />
-          </Field>
-          {tooBig && <Notice tone="error">Troppo grande: scegli un ingrandimento minore (lato massimo {MAX_SIDE} px).</Notice>}
-          <div className="grid grid-cols-2 gap-2">
-            <Button variant="primary" disabled={!source || busy || tooBig} onClick={run}>{busy ? "Elaborazione..." : "Ingrandisci"}</Button>
-            <Button disabled={!result} icon={<Download className="w-3.5 h-3.5" />} onClick={() => result && source && download(result.blob, `${source.name}_x${scale}.${format === "jpeg" ? "jpg" : format}`)}>{(format === "jpeg" ? "jpg" : format).toUpperCase()}</Button>
-          </div>
         </div>
       </div>
 

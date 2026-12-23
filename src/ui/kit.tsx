@@ -9,6 +9,19 @@ import type { NumberRules } from "../lib/inputGuards";
 
 const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(Boolean).join(" ");
 
+/** Calls `close` when the mouse is both pressed and released outside: a drag that starts or ends inside does not close. */
+function onOutsideClick(inside: (target: Node) => boolean, close: () => void) {
+  let pressedOutside = false;
+  const down = (e: MouseEvent) => { pressedOutside = !inside(e.target as Node); };
+  const up = (e: MouseEvent) => { if (pressedOutside && !inside(e.target as Node)) close(); pressedOutside = false; };
+  document.addEventListener("mousedown", down);
+  document.addEventListener("mouseup", up);
+  return () => {
+    document.removeEventListener("mousedown", down);
+    document.removeEventListener("mouseup", up);
+  };
+}
+
 /** Copy-to-clipboard with a short "copied" flag. */
 export function useCopy(duration = 1800) {
   const [copied, setCopied] = useState(false);
@@ -210,18 +223,14 @@ export function Select({ value, onChange, children, className, disabled, id, "ar
   // Close when the pointer goes elsewhere, or when the page moves under the list.
   useEffect(() => {
     if (!open) return;
-    const outside = (e: MouseEvent) => {
-      const target = e.target as Node;
-      if (!list.current?.contains(target) && !button.current?.contains(target)) close();
-    };
     const moved = (e: Event) => {
       if (!list.current?.contains(e.target as Node)) close();
     };
-    document.addEventListener("mousedown", outside);
+    const unbind = onOutsideClick((t) => !!list.current?.contains(t) || !!button.current?.contains(t), close);
     window.addEventListener("scroll", moved, true);
     window.addEventListener("resize", close);
     return () => {
-      document.removeEventListener("mousedown", outside);
+      unbind();
       window.removeEventListener("scroll", moved, true);
       window.removeEventListener("resize", close);
     };
@@ -677,8 +686,6 @@ export function DatePicker({ value, onChange, max }: { value: string; onChange: 
 
   useEffect(() => {
     if (!open) return;
-    const inside = (target: EventTarget | null) => !!root.current?.contains(target as Node) || !!popup.current?.contains(target as Node);
-    const close = (e: MouseEvent) => { if (!inside(e.target)) setOpen(false); };
     const moved = (e: Event) => { if (!popup.current?.contains(e.target as Node)) setOpen(false); };
     const resized = () => setOpen(false);
     // Escape closes only the calendar: the tool window must stay open.
@@ -688,14 +695,14 @@ export function DatePicker({ value, onChange, max }: { value: string; onChange: 
       setOpen(false);
       trigger.current?.focus();
     };
-    document.addEventListener("mousedown", close);
+    const unbind = onOutsideClick((t) => !!root.current?.contains(t) || !!popup.current?.contains(t), () => setOpen(false));
     document.addEventListener("keydown", esc, true);
     window.addEventListener("scroll", moved, true);
     window.addEventListener("resize", resized);
     return () => {
       window.removeEventListener("scroll", moved, true);
       window.removeEventListener("resize", resized);
-      document.removeEventListener("mousedown", close);
+      unbind();
       document.removeEventListener("keydown", esc, true);
     };
   }, [open]);
@@ -857,11 +864,10 @@ export function LangMenu<T extends string>({
 
   useEffect(() => {
     if (!open) return;
-    const close = (e: MouseEvent) => { if (root.current && !root.current.contains(e.target as Node)) setOpen(false); };
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
-    document.addEventListener("mousedown", close);
+    const unbind = onOutsideClick((t) => !!root.current?.contains(t), () => setOpen(false));
     document.addEventListener("keydown", esc);
-    return () => { document.removeEventListener("mousedown", close); document.removeEventListener("keydown", esc); };
+    return () => { unbind(); document.removeEventListener("keydown", esc); };
   }, [open]);
 
   return (

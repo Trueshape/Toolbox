@@ -36,11 +36,6 @@ export default function GeometryCalculator() {
               <TextInput type="number" inputMode="decimal" step="any" min="0" max="1000000000" decimals={4} value={values[f.key] ?? ""} placeholder={f.placeholder} onChange={(e) => setValues((prev) => ({ ...prev, [f.key]: e.target.value }))} />
             </Field>
           ))}
-        </div>
-
-        <Panel className="flex flex-col items-center gap-3">
-          <span className={`${u.statLabel} self-start`}>Anteprima</span>
-          <ShapePreview shape={shape.id} values={numbers} />
           <div className="w-full space-y-3">
           <span className={u.statLabel}>Risultato</span>
           {!complete ? (
@@ -56,6 +51,11 @@ export default function GeometryCalculator() {
           )}
           <p className={`text-[11px] font-mono ${u.muted}`}>{shape.formula}</p>
           </div>
+        </div>
+
+        <Panel className="flex flex-col items-center gap-3">
+          <span className={`${u.statLabel} self-start`}>Anteprima</span>
+          <ShapePreview shape={shape.id} values={numbers} />
         </Panel>
       </div>
 

@@ -53,7 +53,7 @@ const artistic: Ui = {
   text: "text-zinc-100",
   subtle: "text-zinc-400",
   muted: "text-zinc-500",
-  accent: "text-[#615fff]",
+  accent: "text-[#7a78ff]",
   divider: "border-zinc-800",
   label: "block text-[10px] font-mono uppercase tracking-widest text-zinc-500 mb-1.5",
   input:
@@ -124,7 +124,7 @@ const sophisticated: Ui = {
     "w-full bg-slate-900/50 border border-slate-800/60 rounded-xl px-3.5 py-2.5 text-sm font-sans text-slate-100 placeholder-slate-500 focus:outline-none focus:border-violet-500/50 transition-colors disabled:opacity-50",
   btnBase:
     "inline-flex items-center justify-center gap-2 border rounded-xl font-sans font-medium text-xs transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed",
-  btnPrimary: "bg-violet-500 text-white border-violet-500 hover:bg-violet-400",
+  btnPrimary: "bg-violet-600 text-white border-violet-600 hover:bg-violet-500",
   btnSecondary: "bg-slate-900/60 text-slate-300 border-slate-800 hover:border-violet-500/40 hover:text-white",
   btnGhost: "border-transparent text-slate-400 hover:text-white hover:bg-slate-800/60",
   chip: "px-3 py-1 text-xs font-medium border rounded-lg border-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer",
@@ -137,7 +137,7 @@ const sophisticated: Ui = {
   heading: "text-xs font-semibold text-violet-400 tracking-wide uppercase",
   segmentWrap: "inline-flex gap-1 p-1 border border-slate-800 rounded-2xl",
   segment: "px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white transition-colors cursor-pointer",
-  segmentActive: "px-3.5 py-1.5 rounded-xl text-xs font-medium bg-violet-500 text-white cursor-pointer",
+  segmentActive: "px-3.5 py-1.5 rounded-xl text-xs font-medium bg-violet-600 text-white cursor-pointer",
 };
 
 export const UI_TOKENS: Record<Theme, Ui> = { artistic, immersive, sophisticated };

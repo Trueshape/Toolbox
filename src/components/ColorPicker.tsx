@@ -68,7 +68,7 @@ export default function ColorPicker() {
 
   return (
     <Stack>
-      <div className="grid grid-cols-1 lg:grid-cols-[auto_1fr_1fr] gap-6 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-[auto_1fr_1fr] gap-6 items-start">
         <div className="space-y-4 justify-self-center">
           <ColorWheel size={220} lightness={l} colors={[hex]} onPick={(nh, ns) => apply(fromHsl(nh, ns, l))} label="Ruota dei colori: tonalità e saturazione" />
           <Slider label="Luminosità" value={Math.round(l)} min={0} max={100} onChange={(v) => apply(fromHsl(h, s, v))} display={`${Math.round(l)}%`} />
@@ -104,10 +104,10 @@ export default function ColorPicker() {
 
       <div className="space-y-3">
         <SectionTitle>Armonie</SectionTitle>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {harmonies(hex, color.hsl).map((harmony) => (
-            <Panel key={harmony.id} className="flex items-center gap-3">
-              <ColorWheel size={96} lightness={l} colors={harmony.colors} baseIndex={harmony.base} onPick={(nh, ns, i) => apply(fromHsl((((nh - harmony.offsets[i]) % 360) + 360) % 360, ns, l))} label={`Ruota ${HARMONY_NAMES[harmony.id].name}: trascina un punto per cambiare il colore`} />
+            <Panel key={harmony.id} className="flex items-center gap-3 px-3 py-3">
+              <ColorWheel size={80} lightness={l} colors={harmony.colors} baseIndex={harmony.base} onPick={(nh, ns, i) => apply(fromHsl((((nh - harmony.offsets[i]) % 360) + 360) % 360, ns, l))} label={`Ruota ${HARMONY_NAMES[harmony.id].name}: trascina un punto per cambiare il colore`} />
               <div className="space-y-2 min-w-0">
                 <span className={cx("text-sm font-semibold", u.text)}>{HARMONY_NAMES[harmony.id].name}</span>
                 <div className="flex flex-wrap gap-1.5">

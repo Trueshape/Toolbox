@@ -51,7 +51,7 @@ export default function RadarChartMaker() {
 
   return (
     <Stack>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-[3fr_2fr] gap-6">
         <div className="space-y-3 min-w-0">
           <div className={cx("max-h-[26rem] overflow-auto border", u.divider)}>
             <table className="w-full text-sm">
@@ -59,10 +59,10 @@ export default function RadarChartMaker() {
                 <tr className={cx("text-[10px] uppercase tracking-wider", u.muted)}>
                   <th className="px-2 py-2 text-left font-semibold">Asse</th>
                   {data.series.map((s, k) => (
-                    <th key={k} className="px-1 py-2 font-semibold min-w-36">
+                    <th key={k} className="px-1 py-2 font-semibold min-w-40">
                       <span className="flex items-center gap-1">
                         <span className="h-3 w-3 shrink-0" style={{ background: s.color }} />
-                        <TextInput className="h-8 px-2 text-xs" value={s.name} aria-label={`Nome serie ${k + 1}`} onChange={(e) => setData((d) => ({ ...d, series: d.series.map((x, j) => (j === k ? { ...x, name: e.target.value } : x)) }))} />
+                        <span className="flex-1 min-w-0"><TextInput className="h-8 !px-1.5 text-xs" value={s.name} aria-label={`Nome serie ${k + 1}`} onChange={(e) => setData((d) => ({ ...d, series: d.series.map((x, j) => (j === k ? { ...x, name: e.target.value } : x)) }))} /></span>
                         {data.series.length > 1 && <IconButton onClick={() => removeSeries(k)} title="Rimuovi serie" className="shrink-0"><X className="w-3 h-3" /></IconButton>}
                       </span>
                     </th>
@@ -73,9 +73,9 @@ export default function RadarChartMaker() {
               <tbody>
                 {data.axes.map((axis, i) => (
                   <tr key={i} className={cx("border-t", u.divider)}>
-                    <td className="px-2 py-1 min-w-28"><TextInput className="h-8 px-2 text-xs" value={axis} aria-label={`Nome asse ${i + 1}`} onChange={(e) => setAxis(i, e.target.value)} /></td>
+                    <td className="px-2 py-1 min-w-36"><TextInput className="h-8 !px-1.5 text-xs" value={axis} aria-label={`Nome asse ${i + 1}`} onChange={(e) => setAxis(i, e.target.value)} /></td>
                     {data.series.map((s, k) => (
-                      <td key={k} className="px-1 py-1"><TextInput className="h-8 px-2 text-xs" type="number" inputMode="decimal" min={0} max={1000000} decimals={2} step="any" value={s.values[i]} aria-label={`${axis} · ${s.name}`} onChange={(e) => setValue(k, i, e.target.value)} /></td>
+                      <td key={k} className="px-1 py-1"><TextInput className="h-8 !px-1.5 text-xs" type="number" inputMode="decimal" min={0} max={1000000} decimals={2} step="any" value={s.values[i]} aria-label={`${axis} · ${s.name}`} onChange={(e) => setValue(k, i, e.target.value)} /></td>
                     ))}
                     <td className="px-1 py-1">{data.axes.length > MIN_AXES && <IconButton onClick={() => removeAxis(i)} title="Rimuovi asse"><X className="w-3 h-3" /></IconButton>}</td>
                   </tr>

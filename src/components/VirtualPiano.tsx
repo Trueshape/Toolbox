@@ -150,7 +150,7 @@ export default function VirtualPiano() {
               type="button"
               {...keyHandlers(k.midi)}
               aria-label={k.name}
-              className={cx("flex-1 min-w-0 flex flex-col justify-end items-center gap-1 pb-2 border border-zinc-700 text-[10px] cursor-pointer transition-colors", active.has(k.midi) ? "text-white" : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200")}
+              className={cx("flex-1 min-w-0 flex flex-col justify-end items-center gap-1 pb-2 border border-zinc-700 text-[10px] cursor-pointer transition-colors", active.has(k.midi) ? "text-white" : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200")}
               style={active.has(k.midi) ? { background: u.accentHex } : undefined}
             >
               <span className="font-mono">{keyboardLabel(k.midi)}</span>

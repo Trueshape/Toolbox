@@ -13,6 +13,8 @@ import type { Props } from "../lib/pdfProps";
 import { ALLOW } from "../lib/inputGuards";
 
 const STAGE = EDITOR_STAGE;
+/** The image panel is short: a smaller page keeps the two columns close in height. */
+const IMAGE_STAGE = Math.round(STAGE * 0.85);
 
 /** Colour square with its hex code, like the other tools. */
 function ColorField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
@@ -390,8 +392,9 @@ export function PdfAddText() {
     </div>
   ));
 
-  const panel = (pdf: PdfFile | null) => (
+  const panel = (pdf: PdfFile | null, drop?: ReactNode) => (
     <div className="space-y-4 min-w-0">
+      {drop}
       {pdf && (
         <PdfFileBar pdf={pdf} onClear={reset}>
           <Button icon={<Download />} variant="primary" disabled={!items.some((i) => i.text.trim()) || saver.busy} onClick={() => void saver.run(async () => savePdf(await drawTexts(pdf, items), `${pdf.name}_testo.pdf`))}>Salva</Button>
@@ -420,19 +423,18 @@ export function PdfAddText() {
         </div>
       )}
       {saver.error && <Notice tone="error">{saver.error}</Notice>}
+      <Notice>Clicca sulla pagina per aggiungere un testo, trascinalo per spostarlo. Usa i font standard dei PDF: lettere latine, numeri e punteggiatura comune.</Notice>
     </div>
   );
 
   return (
     <SinglePdf
       state={{ ...state, clear: reset }}
-      info="Clicca sulla pagina per aggiungere un testo, trascinalo per spostarlo. Usa i font standard dei PDF: lettere latine, numeri e punteggiatura comune."
       empty={(drop) => (
         <>
-          {drop}
           <div className={EDITOR_GRID}>
             <SampleStage width={STAGE} stageRef={stage} onPick={add}>{placed}</SampleStage>
-            {panel(null)}
+            {panel(null, drop)}
           </div>
         </>
       )}
@@ -525,8 +527,9 @@ export function PdfAddImage() {
     />
   ));
 
-  const panel = (pdf: PdfFile | null) => (
+  const panel = (pdf: PdfFile | null, drop?: ReactNode) => (
     <div className="space-y-4 min-w-0">
+      {drop}
       {pdf && (
         <PdfFileBar pdf={pdf} onClear={reset}>
           <Button icon={<Download />} variant="primary" disabled={!items.length || saver.busy} onClick={() => void save(pdf)}>Salva</Button>
@@ -550,26 +553,25 @@ export function PdfAddImage() {
         </div>
       )}
       {saver.error && <Notice tone="error">{saver.error}</Notice>}
+      <Notice>Aggiungi un'immagine e trascinala dove vuoi. PNG e JPG entrano così come sono, gli altri formati come PNG.</Notice>
     </div>
   );
 
   return (
     <SinglePdf
       state={{ ...state, clear: reset }}
-      info="Aggiungi un'immagine e trascinala dove vuoi. PNG e JPG entrano così come sono, gli altri formati come PNG."
       empty={(drop) => (
         <>
-          {drop}
           <div className={EDITOR_GRID}>
-            <SampleStage width={STAGE} stageRef={stage}>{placed}</SampleStage>
-            {panel(null)}
+            <SampleStage width={IMAGE_STAGE} stageRef={stage}>{placed}</SampleStage>
+            {panel(null, drop)}
           </div>
         </>
       )}
     >
       {(pdf) => (
         <div className={EDITOR_GRID}>
-          <PageStage pdf={pdf} page={page} onPage={setPage} width={STAGE} stageRef={stage}>
+          <PageStage pdf={pdf} page={page} onPage={setPage} width={IMAGE_STAGE} stageRef={stage}>
             {placed}
           </PageStage>
           {panel(pdf)}

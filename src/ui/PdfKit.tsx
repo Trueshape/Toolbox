@@ -465,7 +465,7 @@ export function useSaver() {
 }
 
 /** The drop area until a PDF is loaded, then the tool, with the tool's explanation under it. */
-export function SinglePdf({ state, info, children, empty }: { state: ReturnType<typeof usePdf>; info: ReactNode; children: (pdf: PdfFile) => ReactNode; empty?: (drop: ReactNode) => ReactNode }) {
+export function SinglePdf({ state, info, children, empty }: { state: ReturnType<typeof usePdf>; info?: ReactNode; children: (pdf: PdfFile) => ReactNode; empty?: (drop: ReactNode) => ReactNode }) {
   useUnsaved(!!state.pdf);
   const strip = (
     <PdfDrop strip onFiles={(files) => void state.load(files[0])} label="Trascina qui un PDF per usare il tuo file" hint={state.busy ? "Lettura del PDF…" : "Intanto prova le opzioni sulla pagina d'esempio"} />
@@ -474,7 +474,7 @@ export function SinglePdf({ state, info, children, empty }: { state: ReturnType<
     <Stack>
       {state.pdf ? children(state.pdf) : empty ? empty(strip) : <PdfDrop onFiles={(files) => void state.load(files[0])} hint={state.busy ? "Lettura del PDF…" : "PDF"} />}
       {state.error && <Notice tone="error">{state.error}</Notice>}
-      <Notice>{info}</Notice>
+      {info && <Notice>{info}</Notice>}
     </Stack>
   );
 }

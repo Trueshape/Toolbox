@@ -9,6 +9,11 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Outfit", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  /* Muted greys and greens lightened so small text reaches 4.5:1 on the dark backgrounds (WCAG AA). */
+  --color-zinc-500: #8b8b94;
+  --color-zinc-600: #85858e;
+  --color-slate-500: #8290a6;
+  --color-emerald-700: #059669;
 }
 
 /* Scrollbars: thin, dark, rounded thumb that lights up on hover (the browser default is light and wide). */
